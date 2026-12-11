@@ -8333,6 +8333,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="onset-assets/case-study.css">
 </head>
 <body class="browser-mode">
   <button class="theme-toggle" type="button" role="slider" aria-label="Accent color. Click to switch to light mode." aria-valuemin="0" aria-valuemax="360" aria-valuenow="42" title="Drag to change color · click to toggle light/dark">
@@ -8362,7 +8363,7 @@
         <div class="about-sticky" id="about-note" aria-live="polite">
           <h2 class="sticky-label">about me</h2>
           <p class="intro">
-            I’m a freshman at <a href="https://iovine-young.usc.edu/" target="_blank" rel="noopener noreferrer">USC’s Iovine and Young Academy</a>, an inventor with <a href="#intellectual-property">three patent projects</a>, and a product-minded builder working across <span class="hover-word">human behavior</span>, <span class="hover-word">spatial experience</span>, and <span class="hover-word">emerging technology</span>.
+            I’m a sophomore at <a href="https://iovine-young.usc.edu/" target="_blank" rel="noopener noreferrer">USC’s Iovine and Young Academy</a>, an inventor with <a href="#intellectual-property">three patent projects</a>, and a product-minded builder working across <span class="hover-word">human behavior</span>, <span class="hover-word">spatial experience</span>, and <span class="hover-word">emerging technology</span>.
           </p>
           <div class="about-gallery" aria-label="Photos from Reem's USC and Iovine and Young Academy experience">
             <figure>
@@ -8467,7 +8468,7 @@
 
       <section id="work">
         <header class="experience-profile" aria-label="Reem Khan profile">
-          <img class="experience-profile-photo" src="about-reem-usc.jpeg" alt="Reem Khan at USC commencement">
+          <img class="experience-profile-photo" src="aboutmephoto.png" alt="Reem Khan">
           <div class="experience-profile-copy">
             <h1>Reem Khan</h1>
             <p class="experience-profile-subtitle">Product Strategist, Inventor, and Creative Technologist</p>
@@ -8787,6 +8788,15 @@
 
       <section id="projects">
         <h2>projects</h2>
+        <a class="onset-feature" href="#onset">
+          <img src="onset-assets/hero.webp" width="990" height="544" alt="" loading="lazy">
+          <span class="onset-feature-copy">
+            <small>Featured project</small>
+            <strong>Onset</strong>
+            <span>A performance bar built for climbing.</span>
+            <span>Read case study →</span>
+          </span>
+        </a>
         <h3 class="project-group">health &amp; assistive technology</h3>
         <div id="project-items"></div>
 
@@ -9030,12 +9040,131 @@
         </div>
       </section>
 
+      <section id="onset" aria-labelledby="onset-title">
+        <a class="onset-back" href="#projects">← Projects</a>
+        <article class="onset-case">
+          <header class="onset-header">
+            <p class="onset-label">USC Iovine and Young Academy · Venture case study</p>
+            <h1 id="onset-title" tabindex="-1">Onset</h1>
+            <p class="onset-deck">A plant-based performance bar built for climbing.</p>
+            <a class="onset-link" href="https://onset-eight.vercel.app" target="_blank" rel="noopener noreferrer">Visit the Onset prototype ↗</a>
+          </header>
+          <img src="onset-assets/hero.webp" width="990" height="544" alt="Chalk-covered hands opening an orange Onset RISE bar. The image reads “Climb again tomorrow.”">
+
+          <section class="onset-chapter" aria-labelledby="onset-overview">
+            <p class="onset-label">Overview</p>
+            <h2 id="onset-overview">Fuel for the time between attempts</h2>
+            <p>Onset explored whether a snack designed around climbing could win over athletes who had only a few minutes to refuel. The team took RISE from consumer interviews and a product concept to a live reservation test.</p>
+            <div class="onset-split">
+              <div>
+                <h3>Team</h3>
+                <p>Isabella Smart, Om Ivatury, Reem Khan, and Amadeo Prayoga.</p>
+              </div>
+              <div>
+                <h3>My role</h3>
+                <p>I was one of four team members. The research, design, and validation work shown here are credited to the team.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="onset-chapter" aria-labelledby="onset-research">
+            <p class="onset-label">Market &amp; consumer research</p>
+            <h2 id="onset-research">A frequent routine with short breaks</h2>
+            <p>Climbers often reached for a general-purpose bar, a banana, or skipped a snack altogether. Interviews surfaced three priorities: quick fuel, good taste, and a product that felt relevant to climbing.</p>
+            <dl class="onset-stats">
+              <div><dt>New North American climbing gyms in 2025</dt><dd>53</dd></div>
+              <div><dt>Climbers climbing at least twice a week</dt><dd>3 in 4</dd></div>
+              <div><dt>Interviews conducted by the team</dt><dd>12+</dd></div>
+            </dl>
+            <p class="onset-note">Market figures as reported in the Onset presentation.</p>
+            <blockquote class="onset-quote">
+              <p>“I’d switch to anything with the same taste, price, and nutrition if it might be better tailored to my sport.”</p>
+              <footer>— Anika M., climber</footer>
+            </blockquote>
+            <figure>
+              <img src="onset-assets/storyboard.webp" width="1275" height="567" alt="Climbing storyboard showing a fall, a refueling break, and a successful ascent." loading="lazy">
+              <figcaption>The team storyboarded a brief refueling moment between climbing attempts.</figcaption>
+            </figure>
+          </section>
+
+          <section class="onset-chapter" aria-labelledby="onset-position">
+            <p class="onset-label">Competitive analysis</p>
+            <h2 id="onset-position">A bar made with climbers in mind</h2>
+            <p>The team mapped brands including CLIF, RXBAR, Barebells, and Honey Stinger along two dimensions: nutrition and sport specificity. The team positioned RISE around both, with climbing as the starting point.</p>
+            <figure>
+              <img src="onset-assets/positioning.webp" width="1440" height="810" alt="Competitive positioning map placing RISE toward the sport-specific, more nutritious end of the team's framework." loading="lazy">
+              <figcaption>The team’s qualitative positioning map.</figcaption>
+            </figure>
+          </section>
+
+          <section class="onset-chapter" aria-labelledby="onset-product">
+            <p class="onset-label">Product development &amp; brand</p>
+            <h2 id="onset-product">Meet RISE</h2>
+            <p>The first concept paired dates, peanut butter, and chocolate in a portable, plant-based bar for short breaks. The deck specified 12 g of plant protein, 170 calories, and no artificial ingredients.</p>
+            <figure>
+              <img src="onset-assets/rise.webp" width="861" height="810" alt="Wrapped Onset RISE bar beside a chalk bag and climbing gear." loading="lazy">
+              <figcaption>The burnt-orange wrapper used rock formations and a rising sun. Navy and cream carried the identity into the prototype, anchored by “Climb again tomorrow.”</figcaption>
+            </figure>
+          </section>
+
+          <section class="onset-chapter" aria-labelledby="onset-prototype">
+            <p class="onset-label">Website prototype</p>
+            <h2 id="onset-prototype">From first impression to reservation</h2>
+            <figure>
+              <img src="onset-assets/prototype.webp" width="1277" height="260" alt="Four stages of the Onset website prototype, from the homepage and RISE product details to the fuel quiz and reservation form." loading="lazy">
+            </figure>
+            <ol class="onset-steps">
+              <li><strong>Hook</strong> Introduce Onset’s promise for climbers.</li>
+              <li><strong>Meet RISE</strong> Show the bar, ingredients, and intended use.</li>
+              <li><strong>Fuel quiz</strong> Invite visitors to find their fit.</li>
+              <li><strong>Reserve</strong> See whether interest turns into a commitment.</li>
+            </ol>
+            <a class="onset-link" href="https://onset-eight.vercel.app" target="_blank" rel="noopener noreferrer">Explore the prototype ↗</a>
+          </section>
+
+          <section class="onset-chapter" aria-labelledby="onset-validation">
+            <p class="onset-label">Marketing &amp; validation</p>
+            <h2 id="onset-validation">Climbers watched. Nobody reserved.</h2>
+            <p>The team tested climbing-specific creative through social posts and Meta ads. The validation plan set targets of 100+ sign-ups, 30–50 testers, 10–15% conversion, and 3–5 partner gyms.</p>
+            <figure>
+              <img src="onset-assets/ads.webp" width="1277" height="510" alt="Three Onset ad variants showing the bars alongside climbing equipment and outdoor scenes." loading="lazy">
+            </figure>
+            <h3 class="onset-note">Social engagement</h3>
+            <dl class="onset-stats">
+              <div><dt>Post views</dt><dd>49K</dd></div>
+              <div><dt>Profile views</dt><dd>559</dd></div>
+              <div><dt>Likes</dt><dd>10.1K</dd></div>
+              <div><dt>Shares</dt><dd>369</dd></div>
+            </dl>
+            <h3 class="onset-note">Reservation funnel</h3>
+            <dl class="onset-stats">
+              <div><dt>Impressions</dt><dd>1,623</dd></div>
+              <div><dt>Link clicks</dt><dd>301</dd></div>
+              <div><dt>Site visitors</dt><dd>228</dd></div>
+              <div><dt>Reservations</dt><dd>0</dd></div>
+            </dl>
+            <p class="onset-note">The deck reports a 3.14% Meta Ads click-through rate and a 0% reservation conversion rate.</p>
+          </section>
+
+          <section class="onset-chapter onset-decision" aria-labelledby="onset-decision">
+            <p class="onset-label">Decision &amp; learnings</p>
+            <h2 id="onset-decision">NO GO</h2>
+            <p>The team’s decision rule set 10% or higher as Go, 5% to under 10% as Iterate, and under 5% as No Go. With zero reservations from 228 site visitors, the team decided against moving forward.</p>
+            <ul class="onset-learnings">
+              <li>Climbing-specific creative drew attention. Paid or reservation behavior is a stronger signal of demand.</li>
+              <li>Interviewees saw sport specificity as a reason to switch when taste, price, and nutrition already met their expectations.</li>
+              <li>The funnel showed where interest stopped. It left the reason visitors declined to reserve unresolved.</li>
+            </ul>
+          </section>
+        </article>
+      </section>
+
     </main>
   </div>
 
   <script>
     const requestedHashId = window.location.hash.replace('#','');
-    if (requestedHashId){
+    if (requestedHashId && requestedHashId !== 'onset'){
       history.replaceState(null,'',window.location.pathname + window.location.search);
     }
 
@@ -9695,7 +9824,8 @@
         activeLink?.querySelector('span:last-child')?.textContent ||
         pane.querySelector('h2')?.textContent ||
         '';
-      setActive(sectionId);
+      setActive(sectionId === 'onset' ? 'projects' : sectionId);
+      document.title = sectionId === 'onset' ? 'Onset Case Study | Reem Khan' : 'Reem Khan';
       folderBreadcrumb.classList.toggle('is-visible',sectionId !== 'home');
       if (sectionId === 'home'){
         window.scrollTo({top:0,behavior:'instant'});
@@ -9781,6 +9911,17 @@
       link.addEventListener('click', (event) => {
         event.preventDefault();
         showPane(link.dataset.section);
+      });
+    });
+
+    document.querySelectorAll('.onset-feature, .onset-back').forEach(link => {
+      link.addEventListener('click',event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const openingCaseStudy = link.classList.contains('onset-feature');
+        showPane(openingCaseStudy ? 'onset' : 'projects');
+        document.querySelector(openingCaseStudy ? '#onset-title' : '.onset-feature')
+          ?.focus({preventScroll:true});
       });
     });
 
@@ -9988,7 +10129,7 @@
     if (workRoute){
       workRoute.innerHTML = `
         <header class="experience-profile" aria-label="Reem Khan profile">
-          <img class="experience-profile-photo" src="about-reem-usc.jpeg" alt="Reem Khan at USC commencement">
+          <img class="experience-profile-photo" src="aboutmephoto.png" alt="Reem Khan">
           <div class="experience-profile-copy">
             <h1>Reem Khan</h1>
             <p class="experience-profile-subtitle">Product Strategist, Inventor, and Creative Technologist</p>
@@ -10104,8 +10245,9 @@
 
     window.addEventListener('load',() => {
       setTimeout(() => {
-        document.querySelector('.page > section.active-pane')
-          ?.scrollIntoView({behavior:'instant',block:'start'});
+        const activePane = document.querySelector('.page > section.active-pane');
+        if (activePane?.id === 'onset') window.scrollTo({top:0,behavior:'instant'});
+        else activePane?.scrollIntoView({behavior:'instant',block:'start'});
       },50);
     });
   </script>
