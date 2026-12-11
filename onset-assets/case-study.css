@@ -144,7 +144,6 @@
   font-size: 1rem;
 }
 
-.onset-split,
 .onset-stats,
 .onset-steps {
   display: grid;
@@ -152,8 +151,8 @@
   margin-top: 24px;
 }
 
-.onset-split {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.onset-team {
+  margin-top: 24px;
 }
 
 .onset-stats {
@@ -233,8 +232,7 @@
 }
 
 @media (max-width: 620px) {
-  .onset-feature,
-  .onset-split {
+  .onset-feature {
     grid-template-columns: minmax(0, 1fr);
   }
 
