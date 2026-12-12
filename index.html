@@ -8212,109 +8212,27 @@
       line-height:1.55 !important;
       color:var(--text) !important;
     }
-    .profile-about .about-photo-grid {
-      display:grid;
-      grid-auto-flow:column;
-      grid-auto-columns:42%;
-      gap:20px;
-      max-width:100%;
-      min-width:0;
-      margin-top:20px;
-      padding:12px 10px 16px;
-      overflow-x:auto;
-      scroll-snap-type:x mandatory;
-      scroll-padding-inline:10px;
+    .browser-mode #work.active-pane .about-photo-grid{
+      display:grid !important;
+      grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+      gap:12px !important;
+      margin-top:30px !important;
     }
-
-    .profile-about .about-photo-grid figure {
-      position:relative;
-      min-width:0;
-      margin:0;
-      padding:7px;
-      border:1px solid var(--line);
-      background:var(--bg);
-      box-shadow:0 4px 12px rgba(0,0,0,.12);
-      scroll-snap-align:start;
+    .browser-mode #work.active-pane .about-photo-grid figure{margin:0 !important;min-width:0 !important;}
+    .browser-mode #work.active-pane .about-photo-grid img{
+      width:100% !important;
+      aspect-ratio:4/3 !important;
+      height:auto !important;
+      object-fit:cover !important;
+      border-radius:8px !important;
+      display:block !important;
     }
-
-    .profile-about .about-photo-grid img {
-      display:block;
-      width:100%;
-      height:auto;
-      aspect-ratio:4 / 3;
-      object-fit:cover;
+    .browser-mode #work.active-pane .about-photo-grid figcaption{
+      margin-top:7px !important;
+      color:var(--muted) !important;
+      font-size:12px !important;
+      line-height:1.35 !important;
     }
-
-    .profile-about .about-photo-grid figcaption {
-      padding:8px 2px 2px;
-      color:var(--muted);
-      font-size:12px;
-      line-height:1.35;
-    }
-
-    .about-album-controls {
-      display:flex;
-      justify-content:flex-end;
-      gap:8px;
-      margin-top:4px;
-    }
-
-    .about-album-controls button {
-      display:grid;
-      width:36px;
-      height:36px;
-      place-items:center;
-      border:1px solid var(--line);
-      border-radius:50%;
-      background:var(--bg);
-      color:var(--text);
-      font:inherit;
-      cursor:pointer;
-    }
-
-    .about-album-controls button:disabled {
-      opacity:.4;
-      cursor:default;
-    }
-
-    @media (prefers-reduced-motion:no-preference) {
-      .profile-about .about-photo-grid figure {
-        transform:rotate(-1.5deg);
-        transition:transform .2s ease;
-      }
-
-      .profile-about .about-photo-grid figure:nth-child(even) {
-        transform:rotate(1.5deg);
-      }
-    }
-
-    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-      .profile-about .about-photo-grid figure:hover {
-        z-index:1;
-        transform:rotate(0) scale(1.035);
-      }
-    }
-
-    @media (max-width:600px) {
-      .profile-about .about-photo-grid {
-        grid-auto-columns:78%;
-        gap:14px;
-      }
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-      .profile-about .about-photo-grid {
-        grid-auto-flow:row;
-        grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));
-        overflow:visible;
-        scroll-snap-type:none;
-      }
-
-      .about-album-controls {
-        display:none;
-      }
-    }
-
     .browser-mode #work.active-pane .profile-contact-row{
       display:flex !important;
       align-items:center !important;
@@ -8349,6 +8267,7 @@
     .browser-mode #work.active-pane .productsc-project-link{display:flex !important;align-items:center !important;gap:8px !important;}
     .browser-mode #work.active-pane .productsc-project-mark{width:20px !important;height:20px !important;object-fit:contain !important;}
     @media(max-width:600px){
+      .browser-mode #work.active-pane .about-photo-grid{grid-template-columns:1fr !important;}
       .browser-mode #work.active-pane .profile-contact-row{align-items:flex-start !important;flex-direction:column !important;gap:8px !important;}
       .browser-mode #work.active-pane .organizations-section .organization-grid{grid-template-columns:1fr !important;row-gap:40px !important;}
     }
@@ -8418,6 +8337,22 @@
     }
     .browser-mode :is(#about, #work).active-pane > .experience-profile > .experience-profile-photo {
       translate:0 -.5cm;
+    }
+
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+      .browser-mode .about-photo-grid img {
+        position:relative;
+        transition:transform .2s ease;
+      }
+
+      .browser-mode .about-photo-grid img:hover {
+        z-index:1;
+        transform:scale(1.04) rotate(-1.5deg);
+      }
+
+      .browser-mode .about-photo-grid figure:nth-child(even) img:hover {
+        transform:scale(1.04) rotate(1.5deg);
+      }
     }
 
     .browser-mode #projects.active-pane #runway-project img.entry-media {
@@ -10247,29 +10182,7 @@
       if (sourceGallery && profileAbout){
         const gallery = sourceGallery.cloneNode(true);
         gallery.className = 'about-photo-grid';
-        gallery.id = 'about-photo-album';
-        gallery.setAttribute('role','region');
-        gallery.tabIndex = 0;
         profileAbout.querySelector('.about-photo-grid')?.replaceWith(gallery);
-        gallery.insertAdjacentHTML('afterend',
-          '<div class="about-album-controls" aria-label="Photo album controls" role="group">' +
-          '<button type="button" aria-label="Previous photo" aria-controls="about-photo-album" disabled>←</button>' +
-          '<button type="button" aria-label="Next photo" aria-controls="about-photo-album">→</button></div>'
-        );
-        const [previousPhoto,nextPhoto] = gallery.nextElementSibling.children;
-        const updateAlbumControls = () => {
-          previousPhoto.disabled = gallery.scrollLeft < 1;
-          nextPhoto.disabled = gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 1;
-        };
-        const scrollToAdjacentPhoto = direction => {
-          const gap = parseFloat(getComputedStyle(gallery).columnGap);
-          const distance = gallery.firstElementChild.offsetWidth + gap;
-          gallery.scrollBy({left:direction * distance,behavior:'smooth'});
-        };
-        previousPhoto.addEventListener('click',() => scrollToAdjacentPhoto(-1));
-        nextPhoto.addEventListener('click',() => scrollToAdjacentPhoto(1));
-        gallery.addEventListener('scroll',updateAlbumControls,{passive:true});
-        new ResizeObserver(updateAlbumControls).observe(gallery);
       }
       if (sourceContact && profileAbout){
         const contact = sourceContact.cloneNode(true);
