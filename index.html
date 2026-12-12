@@ -8336,7 +8336,29 @@
       height:auto;
     }
     .browser-mode :is(#about, #work).active-pane > .experience-profile > .experience-profile-photo {
-      translate:0 -1cm;
+      translate:0 -.5cm;
+    }
+
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+      .browser-mode .about-photo-grid img {
+        position:relative;
+        transition:transform .2s ease;
+      }
+
+      .browser-mode .about-photo-grid img:hover {
+        z-index:1;
+        transform:scale(1.04) rotate(-1.5deg);
+      }
+
+      .browser-mode .about-photo-grid figure:nth-child(even) img:hover {
+        transform:scale(1.04) rotate(1.5deg);
+      }
+    }
+
+    .browser-mode #projects.active-pane #runway-project img.entry-media {
+      box-sizing:border-box;
+      padding:16%;
+      object-fit:contain !important;
     }
   </style>
   <link rel="stylesheet" href="onset-assets/case-study.css">
@@ -8446,12 +8468,12 @@
                   <img src="productsc-community.jpeg" loading="lazy" alt="ProductSC student community gathering">
                 </div>
                 <div class="organization-title-lockup">
-                  <a href="#runway"><img class="organization-mark productsc-mark" src="productsc-logo.jpeg" alt="ProductSC logo"></a>
+                  <a href="#runway-project"><img class="organization-mark productsc-mark" src="productsc-logo.jpeg" alt="ProductSC logo"></a>
                   <h4>ProductSC</h4>
                 </div>
                 <p class="organization-role">USC’s premier product management student organization</p>
                 <p>Designed the Intuit Runway financial-simulation experience through a collaborative product sprint.</p>
-                <div class="links productsc-project-link"><img class="productsc-project-mark" src="productsc-logo.jpeg" alt="ProductSC logo"><a href="#runway">view project with Intuit</a></div>
+                <div class="links productsc-project-link"><img class="productsc-project-mark" src="productsc-logo.jpeg" alt="ProductSC logo"><a href="#runway-project">view project with Intuit</a></div>
               </article>
 
               <article class="organization-card">
@@ -8809,6 +8831,20 @@
         <h2>projects</h2>
         <h3 class="project-group">health &amp; assistive technology</h3>
         <div id="project-items"></div>
+
+        <article class="item project-item visual-item" id="runway-project">
+          <a href="https://www.figma.com/proto/BNSAKiuLNGnPPuoP7JQJAi/Intuit-Runway-Presentation?node-id=316-61&amp;t=XvJUTbHVl4NF30xr-1" target="_blank" rel="noopener noreferrer"><img class="entry-media" src="intuit-logo-dark.png" loading="lazy" alt="Open the Intuit Runway prototype"></a>
+          <div>
+            <div class="item-top">
+              <div><h3>Intuit Runway</h3></div>
+            </div>
+            <p class="project-card-description">A financial simulation prototype that helps small businesses compare cash-flow scenarios before making decisions.</p>
+            <div class="links project-links-static">
+              <a href="https://www.figma.com/proto/BNSAKiuLNGnPPuoP7JQJAi/Intuit-Runway-Presentation?node-id=316-61&amp;t=XvJUTbHVl4NF30xr-1" target="_blank" rel="noopener noreferrer">prototype</a>
+              <a href="https://drive.google.com/file/d/1-8C1OQNzdi4o8AWC98JIt8NBMg-M7P3Y/view?usp=sharing" target="_blank" rel="noopener noreferrer">deck</a>
+            </div>
+          </div>
+        </article>
 
         <article class="item project-item visual-item" id="onset-project">
           <a href="#onset"><img class="entry-media" src="onset-assets/hero.webp" width="990" height="544" alt="Onset RISE climbing bar" loading="lazy"></a>
@@ -9570,7 +9606,7 @@
       const item = document.getElementById(id);
       if (item) projectItems.appendChild(item);
     });
-    ['fashion-impact-data','f1-race-track','sustainable-house','onset-project'].forEach(id => {
+    ['fashion-impact-data','f1-race-track','sustainable-house','runway-project','onset-project'].forEach(id => {
       const item = document.getElementById(id);
       if (item) otherGrid.appendChild(item);
     });
@@ -9925,12 +9961,12 @@
       });
     });
 
-    document.querySelectorAll('a[href="#runway"]').forEach(link => {
+    document.querySelectorAll('a[href="#runway-project"]').forEach(link => {
       link.addEventListener('click',event => {
         event.preventDefault();
-        showPane('work');
+        showPane('projects');
         setTimeout(() => {
-          document.getElementById('runway')?.scrollIntoView({behavior:'smooth',block:'center'});
+          document.getElementById('runway-project')?.scrollIntoView({behavior:'smooth',block:'center'});
         },120);
       });
     });
