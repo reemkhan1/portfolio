@@ -1,44 +1,9 @@
-.onset-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  align-items: center;
-  margin: 0 0 44px;
-  overflow: hidden;
-  color: #f8efdc;
-  background: #172343;
-  border: 1px solid #3b4766;
-  border-radius: 12px;
-}
-
-.onset-feature img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.onset-feature-copy {
-  display: grid;
-  gap: 8px;
-  padding: clamp(16px, 3vw, 34px);
-}
-
-.onset-feature-copy strong {
-  color: #f8efdc;
-  font-size: clamp(26px, 4vw, 42px);
-  line-height: 1.08;
-}
-
 #onset .onset-label {
   color: #ffa970;
   font-size: .78rem;
   font-weight: 650;
   letter-spacing: .09em;
   text-transform: uppercase;
-}
-
-.onset-feature:hover strong {
-  text-decoration: underline;
-  text-underline-offset: .16em;
 }
 
 #onset {
@@ -231,10 +196,6 @@
 }
 
 @media (max-width: 620px) {
-  .onset-feature {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .onset-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

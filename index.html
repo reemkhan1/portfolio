@@ -6584,12 +6584,12 @@
       display:block !important;
     }
     @media(max-width:900px){
-      .browser-mode #projects.active-pane #xr-items.project-visual-grid{
+      .browser-mode #projects.active-pane :is(#xr-items,#other-items).project-visual-grid{
         grid-template-columns:repeat(2,minmax(0,1fr)) !important;
       }
     }
     @media(max-width:600px){
-      .browser-mode #projects.active-pane #xr-items.project-visual-grid{
+      .browser-mode #projects.active-pane :is(#xr-items,#other-items).project-visual-grid{
         grid-template-columns:1fr !important;
       }
     }
@@ -8804,16 +8804,19 @@
 
       <section id="projects">
         <h2>projects</h2>
-        <a class="onset-feature" href="#onset">
-          <img src="onset-assets/hero.webp" width="990" height="544" alt="" loading="lazy">
-          <span class="onset-feature-copy">
-            <strong>Onset</strong>
-            <span>A performance bar built for climbing.</span>
-            <span>Read case study →</span>
-          </span>
-        </a>
         <h3 class="project-group">health &amp; assistive technology</h3>
         <div id="project-items"></div>
+
+        <article class="item project-item visual-item" id="onset-project">
+          <a href="#onset"><img class="entry-media" src="onset-assets/hero.webp" width="990" height="544" alt="Onset RISE climbing bar" loading="lazy"></a>
+          <div>
+            <div class="item-top">
+              <div><h3>Onset</h3></div>
+            </div>
+            <p class="project-card-description">A performance bar built for climbing.</p>
+            <div class="links project-links-static"><a href="#onset">read case study</a></div>
+          </div>
+        </article>
 
         <article class="item visual-item" id="memory-care">
           <div class="entry-gallery">
@@ -9559,16 +9562,12 @@
     const otherGrid = document.createElement('div');
     otherGrid.id = 'other-items';
     otherGrid.className = 'project-subgrid project-visual-grid';
-    const otherIds = new Set(['sustainable-house','f1-race-track','fashion-impact-data']);
-    Array.from(projectItems.children).forEach(item => {
-      if (otherIds.has(item.id)) otherGrid.appendChild(item);
-    });
     // Keep the intended reading order explicit: Health → XR → Other.
     ['aeris','neurochron','echo','memory-care'].forEach(id => {
       const item = document.getElementById(id);
       if (item) projectItems.appendChild(item);
     });
-    ['fashion-impact-data','f1-race-track','sustainable-house'].forEach(id => {
+    ['fashion-impact-data','f1-race-track','sustainable-house','onset-project'].forEach(id => {
       const item = document.getElementById(id);
       if (item) otherGrid.appendChild(item);
     });
@@ -9774,20 +9773,6 @@
       fileGallery.appendChild(card);
     });
 
-    /* Final, explicit project order after all legacy organization code runs. */
-    [
-      'aeris',
-      'neurochron',
-      'echo',
-      'fashion-impact-data',
-      'memory-care',
-      'f1-race-track',
-      'sustainable-house'
-    ].forEach(id => {
-      const item = document.getElementById(id);
-      if (item) projectItems.appendChild(item);
-    });
-
     let navLinks = Array.from(document.querySelectorAll('.nav-link'));
     const folderBreadcrumb = document.querySelector('.folder-breadcrumb');
     const breadcrumbHome = document.querySelector('.breadcrumb-home');
@@ -9926,13 +9911,13 @@
       });
     });
 
-    document.querySelectorAll('.onset-feature, .onset-back').forEach(link => {
+    document.querySelectorAll('#onset-project a[href="#onset"], .onset-back').forEach(link => {
       link.addEventListener('click',event => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        const openingCaseStudy = link.classList.contains('onset-feature');
+        const openingCaseStudy = !link.classList.contains('onset-back');
         showPane(openingCaseStudy ? 'onset' : 'projects');
-        document.querySelector(openingCaseStudy ? '#onset-title' : '.onset-feature')
+        document.querySelector(openingCaseStudy ? '#onset-title' : '#onset-project .project-links-static a')
           ?.focus({preventScroll:true});
       });
     });
