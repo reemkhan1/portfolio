@@ -8360,6 +8360,47 @@
       padding:16%;
       object-fit:contain !important;
     }
+
+    .browser-mode #projects.active-pane #other-items {
+      grid-auto-flow:row !important;
+      grid-auto-columns:auto !important;
+      align-items:start;
+    }
+
+    /* Reserve thumbnail space before the description and links. */
+    .browser-mode #projects.active-pane #other-items > .item {
+      display:block !important;
+      align-self:start;
+      width:auto !important;
+      height:auto;
+      min-width:0 !important;
+      max-width:none !important;
+    }
+
+    .browser-mode #projects.active-pane #other-items > .item > :is(a, .portfolio-media-frame) {
+      position:relative;
+      display:block !important;
+      width:100% !important;
+      height:auto !important;
+      aspect-ratio:4 / 3 !important;
+      overflow:hidden !important;
+      margin:0 0 14px !important;
+    }
+
+    .browser-mode #projects.active-pane #other-items > .item > :is(a, .portfolio-media-frame) img.entry-media {
+      position:absolute;
+      inset:0;
+      display:block !important;
+      width:100% !important;
+      height:100% !important;
+      max-height:none !important;
+      margin:0 !important;
+    }
+
+    .browser-mode #projects.active-pane #other-items > .item > div {
+      min-width:0;
+      overflow-wrap:anywhere;
+    }
   </style>
   <link rel="stylesheet" href="onset-assets/case-study.css">
 </head>
