@@ -8587,7 +8587,7 @@
 
     .resume-entry > summary {
       display:grid;
-      grid-template-columns:var(--resume-date-width) minmax(0,1fr) auto;
+      grid-template-columns:var(--resume-date-width) minmax(0,1fr);
       align-items:start;
       gap:var(--resume-column-gap);
       padding:3px 0;
@@ -8597,6 +8597,7 @@
     }
 
     .resume-entry > summary::-webkit-details-marker {display:none;}
+    .resume-entry > summary::after {content:none !important;}
 
     .resume-date,
     .resume-role {
@@ -8615,12 +8616,15 @@
     }
 
     .resume-indicator {
+      display:inline-block;
+      margin-left:4px;
       color:var(--muted);
-      font-size:18px;
-      line-height:1.2;
+      font-size:1.15em;
+      line-height:1;
+      vertical-align:-.03em;
     }
 
-    .resume-entry[open] .resume-indicator {transform:rotate(45deg);}
+    .resume-entry[open] .resume-indicator {transform:rotate(90deg);}
 
     .resume-entry > ul {
       max-width:66ch;
@@ -8649,12 +8653,24 @@
       .resume-entries {gap:19px;margin-top:20px;}
 
       .resume-entry > summary {
-        grid-template-columns:minmax(0,1fr) auto;
-        gap:4px 12px;
+        grid-template-columns:minmax(0,1fr);
+        gap:4px;
       }
 
       .resume-date {grid-column:1/-1;font-size:.8rem;}
       .resume-entry > ul {margin-left:0;}
+    }
+
+    .browser-mode :is(#work,#about).active-pane .experience-profile-copy .profile-about-copy {
+      margin-top:14px;
+    }
+
+    .browser-mode :is(#work,#about).active-pane .experience-profile-copy .intro {
+      font-size:clamp(15px,1.8vw,18px) !important;
+    }
+
+    .browser-mode #work.active-pane > .about-photo-grid {
+      margin-top:58px !important;
     }
   </style>
   <link rel="stylesheet" href="project-windows.css">
@@ -10404,14 +10420,9 @@
             <h1>Reem Khan</h1>
             <p class="experience-profile-subtitle">Product Strategist, Inventor, and Creative Technologist</p>
             <a class="experience-profile-site" href="https://reem-khan.com" target="_blank" rel="noopener noreferrer">reem-khan.com</a>
+            <div class="profile-about-copy"></div>
           </div>
         </header>
-        <section class="profile-about" aria-labelledby="profile-about-title">
-          <h2 id="profile-about-title">About</h2>
-          <div class="profile-about-copy"></div>
-          <div class="about-photo-grid"></div>
-          <div class="profile-contact-row"></div>
-        </section>
         <section class="work-experience" aria-labelledby="work-experience-title">
           <h2 id="work-experience-title">Work Experience</h2>
           <div class="resume-entries">
@@ -10421,32 +10432,40 @@
                   <span class="resume-date">${experience.date}</span>
                   <span>
                     <span class="resume-company">${experience.company}</span>
-                    <span class="resume-role">${experience.role}</span>
+                    <span class="resume-role">${experience.role} <span class="resume-indicator" aria-hidden="true">›</span></span>
                   </span>
-                  <span class="resume-indicator" aria-hidden="true">+</span>
                 </summary>
                 <ul>${experience.bullets.map((bullet) => `<li>${bullet}</li>`).join('')}</ul>
               </details>
             `).join('')}
           </div>
         </section>
+        <div class="about-photo-grid"></div>
+        <div class="profile-contact-row"></div>
         <div class="organizations-mount"></div>
       `;
       const sourceIntro = aboutSticky?.querySelector('.intro');
       const sourceGallery = aboutSticky?.querySelector('.about-gallery');
       const sourceContact = aboutSticky?.querySelector('.about-contact');
       const sourceOrganizations = aboutSticky?.querySelector('.about-organizations');
-      const profileAbout = workRoute.querySelector('.profile-about');
-      if (sourceIntro && profileAbout) profileAbout.querySelector('.profile-about-copy')?.append(sourceIntro.cloneNode(true));
-      if (sourceGallery && profileAbout){
+      const profileCopy = workRoute.querySelector('.profile-about-copy');
+      if (sourceIntro){
+        const bio = sourceIntro.cloneNode(true);
+        bio.querySelector('a[href="#intellectual-property"]')?.addEventListener('click',event => {
+          event.preventDefault();
+          showPane('intellectual-property');
+        });
+        profileCopy.appendChild(bio);
+      }
+      if (sourceGallery){
         const gallery = sourceGallery.cloneNode(true);
         gallery.className = 'about-photo-grid';
-        profileAbout.querySelector('.about-photo-grid')?.replaceWith(gallery);
+        workRoute.querySelector('.about-photo-grid').replaceWith(gallery);
       }
-      if (sourceContact && profileAbout){
+      if (sourceContact){
         const contact = sourceContact.cloneNode(true);
         contact.className = 'profile-contact-row';
-        profileAbout.querySelector('.profile-contact-row')?.replaceWith(contact);
+        workRoute.querySelector('.profile-contact-row').replaceWith(contact);
       }
       if (sourceOrganizations){
         sourceOrganizations.classList.remove('about-organizations');
