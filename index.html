@@ -6122,10 +6122,10 @@
     .browser-mode #projects.active-pane .project-details-preserved{
       display:none !important;
     }
-    .browser-mode #projects.active-pane details:not(.project-inline-details){
+    .browser-mode #projects.active-pane details{
       display:none !important;
     }
-    .browser-mode #projects.active-pane details:not(.project-inline-details) > summary{
+    .browser-mode #projects.active-pane details > summary{
       display:none !important;
     }
     .browser-mode #projects.active-pane .project-card-description{
@@ -10532,9 +10532,7 @@
           content.appendChild(resources);
         }
 
-        const details = projectWindowElement('details','project-inline-details');
-        details.open = true;
-        details.appendChild(projectWindowElement('summary',null,'Project details'));
+        const details = projectWindowElement('div','project-inline-details');
         if (onset){
           onset.querySelectorAll('.onset-chapter').forEach(chapter => {
             const section = chapter.cloneNode(true);
@@ -10574,9 +10572,9 @@
         close.addEventListener('click',() => closeProjectPreview(true));
         const previewRow = projectWindowElement('div','project-inline-main');
         if (hero) previewRow.appendChild(projectWindowImage(hero,'project-inline-hero'));
+        if (details.childElementCount) content.appendChild(details);
         previewRow.appendChild(content);
         projectPreview.replaceChildren(close,previewRow);
-        if (details.children.length > 1) projectPreview.appendChild(details);
         placeProjectPreview();
         title.focus({preventScroll:true});
         if (projectPreview.getBoundingClientRect().top >= window.innerHeight * .75){
