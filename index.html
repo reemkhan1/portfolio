@@ -10585,6 +10585,10 @@
       });
     });
 
+    // Keep the card categories, but pack Health, XR, and Other into one grid.
+    projectItems.append(...xrItems.children,...otherGrid.children);
+    [healthHeading,xrHeading,otherHeading,xrItems,otherGrid].forEach(element => element?.remove());
+
     const initialId = requestedHashId;
     const initialTarget = initialId ? document.getElementById(initialId) : null;
     if (initialId === 'consulting'){

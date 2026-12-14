@@ -1,4 +1,4 @@
-.browser-mode #projects.active-pane :is(#project-items, #xr-items, #other-items, #consulting .consulting-grid) {
+.browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid) {
   --project-columns: 3;
   display: grid !important;
   grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr)) !important;
@@ -242,7 +242,7 @@
 }
 
 @media (max-width: 900px) {
-  .browser-mode #projects.active-pane :is(#project-items, #xr-items, #other-items, #consulting .consulting-grid) {
+  .browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid) {
     --project-columns: 2;
   }
 }
@@ -258,7 +258,7 @@
 }
 
 @media (max-width: 520px) {
-  .browser-mode #projects.active-pane :is(#project-items, #xr-items, #other-items, #consulting .consulting-grid) {
+  .browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid) {
     --project-columns: 1;
     gap: 23px !important;
   }
