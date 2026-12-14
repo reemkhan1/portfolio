@@ -8537,6 +8537,63 @@
         grid-template-columns:1fr !important;
       }
     }
+
+    .organization-logo-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(94px,1fr));
+      gap:10px;
+    }
+
+    .organization-logo-grid button {
+      display:grid;
+      place-items:center;
+      min-width:0;
+      min-height:86px;
+      padding:10px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--bg);
+      color:var(--text);
+      font:inherit;
+      font-size:14px;
+      font-weight:650;
+      text-align:center;
+      overflow-wrap:anywhere;
+      cursor:pointer;
+    }
+
+    .organization-logo-grid button:hover,
+    .organization-logo-grid button[aria-expanded="true"] {
+      border-color:var(--accent-red);
+    }
+
+    .organization-logo-grid button img {
+      display:block;
+      width:100%;
+      height:54px;
+      max-width:104px;
+      object-fit:contain;
+    }
+
+    .organization-logo-grid button .organization-sprout {
+      font-size:30px;
+    }
+
+    .organization-reveal-panel {
+      margin-top:18px;
+      padding:clamp(14px,3vw,22px);
+      border:1px solid var(--line);
+      border-radius:14px;
+    }
+
+    .organization-reveal-panel[hidden],
+    .organization-reveal-panel .organization-card[hidden] {
+      display:none !important;
+    }
+
+    .organization-reveal-panel :is(.organization-media-row, .rare-episodes) img {
+      border-radius:9px;
+    }
   </style>
   <link rel="stylesheet" href="onset-assets/case-study.css">
 </head>
@@ -8547,10 +8604,10 @@
   <div class="shell">
     <aside class="side-nav" aria-label="Section navigation">
       <nav class="section-nav">
-        <a class="nav-link" href="#work" data-section="work"><span class="dot" aria-hidden="true"></span><span>experience</span></a>
         <a class="nav-link" href="#projects" data-section="projects"><span class="dot" aria-hidden="true"></span><span>projects</span></a>
         <a class="nav-link" href="#intellectual-property" data-section="intellectual-property"><span class="dot" aria-hidden="true"></span><span>patents</span></a>
         <a class="nav-link" href="#honors" data-section="honors"><span class="dot" aria-hidden="true"></span><span>honors</span></a>
+        <a class="nav-link" href="#work" data-section="work"><span class="dot" aria-hidden="true"></span><span>experience</span></a>
       </nav>
     </aside>
 
@@ -10328,6 +10385,73 @@
         workRoute.querySelector('.organizations-mount')?.replaceWith(sourceOrganizations);
       }
       aboutSticky?.remove();
+    }
+
+
+    const organizationSection = document.querySelector('.organizations-section');
+    const originalOrganizationGrid = organizationSection?.querySelector('.organization-grid');
+    if (originalOrganizationGrid){
+      const logoGrid = document.createElement('div');
+      logoGrid.className = 'organization-logo-grid';
+      const revealPanel = document.createElement('div');
+      revealPanel.className = 'organization-reveal-panel';
+      revealPanel.hidden = true;
+      let pinned = null;
+      let visible = null;
+
+      function revealOrganization(entry){
+        if (visible === entry) return;
+        if (visible){
+          visible.card.hidden = true;
+          visible.button.setAttribute('aria-expanded','false');
+        }
+        visible = entry;
+        revealPanel.hidden = !entry;
+        if (entry){
+          entry.card.hidden = false;
+          entry.button.setAttribute('aria-expanded','true');
+        }
+      }
+
+      [...originalOrganizationGrid.children].forEach((card,index) => {
+        const name = card.querySelector('h4').textContent.trim();
+        const mark = card.querySelector('.organization-mark, .organization-sprout');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label',name);
+        button.setAttribute('aria-expanded','false');
+        card.id = 'organization-detail-' + (index + 1);
+        card.hidden = true;
+        button.setAttribute('aria-controls',card.id);
+        if (mark){
+          const logo = mark.cloneNode(true);
+          if (logo instanceof HTMLImageElement) logo.alt = '';
+          button.appendChild(logo);
+        } else {
+          button.textContent = name;
+        }
+        const entry = {button,card};
+        button.addEventListener('pointerenter',event => {
+          if (event.pointerType === 'mouse') revealOrganization(entry);
+        });
+        button.addEventListener('click',() => {
+          pinned = pinned === entry ? null : entry;
+          revealOrganization(pinned);
+        });
+        logoGrid.appendChild(button);
+        revealPanel.appendChild(card);
+      });
+
+      organizationSection.addEventListener('pointerleave',() => {
+        if (!revealPanel.contains(document.activeElement)) revealOrganization(pinned);
+      });
+      organizationSection.addEventListener('keydown',event => {
+        if (event.key !== 'Escape' || !visible) return;
+        visible.button.focus({preventScroll:true});
+        pinned = null;
+        revealOrganization(null);
+      });
+      originalOrganizationGrid.replaceWith(logoGrid,revealPanel);
     }
 
     /* Add consulting work as a group within Projects. */
