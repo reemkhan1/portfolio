@@ -81,62 +81,78 @@
   position: relative;
   grid-column: 1 / -1;
   min-width: 0;
-  padding: clamp(14px, 3vw, 28px);
-  border-block: 1px solid var(--line);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--project-accent) 5%, var(--bg));
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--text) 3%, var(--bg));
   scroll-margin-top: 76px;
 }
 
 .project-inline-main {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(14px, 4vw, 42px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 3.5vw, 38px);
 }
 
 .project-inline-hero {
   display: block;
   width: 100%;
-  max-height: min(54vh, 450px);
-  aspect-ratio: 16 / 10;
-  border-radius: 10px;
+  height: auto;
+  max-height: min(54vh, 440px);
+  aspect-ratio: 4 / 3;
+  padding: clamp(8px, 1.8vw, 20px);
+  border-radius: 12px;
   object-fit: contain;
-  background: color-mix(in srgb, var(--project-accent) 8%, var(--bg));
+  background: color-mix(in srgb, var(--project-accent) 11%, var(--bg));
 }
 
 .project-inline-close {
   position: absolute;
   z-index: 1;
-  top: 10px;
-  right: 10px;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
   width: 36px;
   height: 36px;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--bg);
   color: var(--text);
-  font: inherit;
+  font: 400 22px / 1 system-ui;
   cursor: pointer;
+}
+
+.project-inline-close:hover {
+  border-color: var(--accent-red);
 }
 
 .project-window-content {
   display: grid;
-  gap: 15px;
+  gap: 18px;
   min-width: 0;
-  padding-right: 26px;
+  padding: 8px 24px 0 0;
   overflow-wrap: anywhere;
 }
 
 .project-window-intro {
   display: grid;
-  gap: 7px;
+  gap: 9px;
+}
+
+.project-window-intro .project-window-category {
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .06em;
+  text-transform: uppercase;
 }
 
 .project-window-intro h2 {
-  font-size: clamp(24px, 4vw, 42px);
-  line-height: 1.05;
-  letter-spacing: -.04em;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
 }
 
 .project-window-content p,
@@ -150,6 +166,11 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
   gap: 12px;
+}
+
+.project-window-meta {
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
 }
 
 .project-inline-preview dt {
@@ -175,29 +196,38 @@
 }
 
 .project-window-links a {
-  padding: 6px 9px;
+  padding: 7px 11px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 20px;
+  background: var(--bg);
   font-size: .86rem;
+  text-decoration: none;
+}
+
+.project-window-links a:hover {
+  border-color: var(--accent-red);
+  text-decoration: underline;
 }
 
 .project-inline-details {
-  margin-top: 17px;
+  margin-top: clamp(20px, 4vw, 34px);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
 
 .project-inline-details summary {
   width: fit-content;
   color: var(--text);
-  font-size: .88rem;
+  font-size: .9rem;
+  font-weight: 650;
   cursor: pointer;
 }
 
 .project-window-section {
   display: grid;
   gap: 10px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  max-width: 760px;
+  margin-top: 20px;
 }
 
 .project-window-section :is(ul, ol) {
@@ -252,8 +282,13 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .project-inline-close {
+    position: static;
+    margin: 0 0 10px auto;
+  }
+
   .project-window-content {
-    padding-right: 0;
+    padding: 0;
   }
 }
 
