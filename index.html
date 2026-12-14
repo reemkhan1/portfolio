@@ -8490,6 +8490,14 @@
       .organization-logo-grid button img.rare-mark {width:min(100%,31px);}
       .organization-logo-grid button .organization-sprout {font-size:22px;width:auto;}
     }
+
+    .browser-mode .page > :is(#projects, #intellectual-property, #honors).active-pane > h2 {
+      font-size:clamp(34px,5vw,54px) !important;
+      font-weight:560 !important;
+      line-height:1 !important;
+      letter-spacing:-.055em !important;
+      text-transform:none !important;
+    }
   </style>
   <link rel="stylesheet" href="project-windows.css">
   <link rel="stylesheet" href="onset-assets/case-study.css">
@@ -8729,9 +8737,16 @@
             <details>
               <summary>process</summary>
               <div class="process">
-                <div class="note-section"><h4>Brief overview</h4><p>NeuroChron explores earlier identification of neurological decline through MRI analysis, before symptoms become apparent.</p></div>
-                <div class="note-section"><h4>Contribution</h4><p>Defined product positioning, developed roadmap recommendations, and translated the scientific approach into a clear health-intelligence experience.</p></div>
-                <div class="note-section"><h4>Outcome</h4><p>Produced the direction for an AI-enabled MRI analysis platform and supported its public presentation through USC Viterbi.</p></div>
+                <div class="note-section"><h4>How it works</h4><p>The prototype compares estimated brain age with chronological age and shows which regions of the MRI most influenced the estimate.</p></div>
+                <div class="note-section"><h4>Contribution</h4><p>Shaped market definition, product positioning, and the pitch, with a focus on the venture’s long-term viability.</p></div>
+                <div class="note-section"><h4>Outcome</h4><p>The team developed a working prototype and is exploring clinical and research partnerships and further validation.</p></div>
+                <div class="note-section">
+                  <h4>Team</h4>
+                  <figure>
+                    <img src="neurochron-team.jpg" width="500" height="375" loading="lazy" alt="The five NeuroChron team members standing beside a workstation">
+                    <figcaption>From left, Reem Khan, Gerson Estrada, Nicole Popenko, Nicholas Kim, and Ishaani Pradeep. Photo via USC Viterbi.</figcaption>
+                  </figure>
+                </div>
                 <div class="note-section">
                   <h4>Related feature</h4>
                   <a class="press-link" href="https://viterbischool.usc.edu/news/2026/05/neurochron-detecting-dementia-before-symptoms-appear/" target="_blank" rel="noopener noreferrer">
@@ -8887,7 +8902,7 @@
       </section>
 
       <section id="projects">
-        <h2>projects</h2>
+        <h2>Projects</h2>
         <h3 class="project-group">health &amp; assistive technology</h3>
         <div id="project-items"></div>
 
@@ -9067,7 +9082,7 @@
       </section>
 
       <section id="honors">
-        <h2>honors</h2>
+        <h2>Honors</h2>
         <div id="honor-items"></div>
         <div class="simple-list">
           <div class="simple-row visual-item">
@@ -9086,7 +9101,7 @@
       </section>
 
       <section id="intellectual-property">
-        <h2>intellectual property</h2>
+        <h2>Intellectual Property</h2>
         <div class="simple-list">
           <div class="simple-row visual-item" id="aims">
             <a href="https://patents.google.com/patent/US20220028234A1/en?q=(reem+khan)&oq=reem+khan" target="_blank" rel="noopener noreferrer"><img class="entry-media" src="aims-patent.png" alt="AIMS patent drawing showing the armed intrusion management device"></a>
@@ -9350,7 +9365,7 @@
     // while the full case-study content remains available to the file viewer.
     const projectDescriptions = {
       aeris: "Aeris, an e-nose that detects Parkinson's years in advance.",
-      neurochron: 'Neurodegenerative prediction platform. Upload an MRI scan to detect dementia before symptoms appear.',
+      neurochron: 'A prototype that estimates brain age from routine MRI scans to help researchers study signs of accelerated brain aging.',
       echo: 'An EMG wearable that translates ASL muscle signals into voice output.',
       'memory-care': 'Developed a patient surveillance device that monitors patients and sends SMS alerts to loved ones and caregivers in case of a fall, provides medication reminders, and cognitive games for memory care.',
       clashxr: 'Built a mixed-reality hand-eye coordination game for the Supercell AI Hackathon.',
@@ -10556,7 +10571,7 @@
             const section = projectWindowElement('section','project-window-section');
             const noteTitle = { 'Brief overview':'Overview', 'Contribution':/research/i.test(note.textContent) ? 'Research & development' : 'Development & contribution', 'Outcome':'Impact & outcome' };
             section.append(projectWindowElement('h3',null,noteTitle[label] || label));
-            note.querySelectorAll(':scope > p, :scope > a').forEach(child => {
+            note.querySelectorAll(':scope > p, :scope > a, :scope > figure').forEach(child => {
               if (child.textContent.trim() !== description) section.appendChild(child.cloneNode(true));
             });
             const image = supportingImages.shift();
