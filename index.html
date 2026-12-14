@@ -8498,6 +8498,164 @@
       letter-spacing:-.055em !important;
       text-transform:none !important;
     }
+
+    .browser-mode:has(:is(#work,#about).active-pane) :is(#work,#about).active-pane {
+      width:100% !important;
+      max-width:920px !important;
+      margin-inline:auto !important;
+      padding:52px 24px 84px !important;
+    }
+
+    .browser-mode :is(#work,#about).active-pane > .experience-profile {
+      align-items:center !important;
+      max-width:none !important;
+      gap:clamp(16px,3vw,27px) !important;
+      margin:0 0 62px !important;
+    }
+
+    .browser-mode :is(#work,#about).active-pane > .experience-profile > .experience-profile-photo {
+      width:clamp(88px,13vw,132px) !important;
+      height:clamp(88px,13vw,132px) !important;
+      flex:0 0 auto !important;
+      translate:none;
+    }
+
+    .browser-mode :is(#work,#about).active-pane .experience-profile-copy h1 {
+      font-size:clamp(28px,4vw,39px) !important;
+      font-weight:500 !important;
+      letter-spacing:-.035em !important;
+      line-height:1.12 !important;
+    }
+
+    .browser-mode :is(#work,#about).active-pane .experience-profile-subtitle {
+      margin:6px 0 0 !important;
+      font-size:clamp(15px,2.2vw,20px) !important;
+      line-height:1.4 !important;
+      color:var(--muted) !important;
+    }
+
+    .browser-mode :is(#work,#about).active-pane .experience-profile-site {
+      display:inline-block !important;
+      margin-top:8px !important;
+      padding:5px 12px !important;
+      border-radius:999px !important;
+      background:color-mix(in srgb,var(--text) 7%,var(--bg)) !important;
+    }
+
+    .browser-mode :is(#work,#about).active-pane .profile-about {
+      margin:0 0 64px !important;
+    }
+
+    .browser-mode :is(#work,#about).active-pane .profile-about > h2,
+    .browser-mode #work.active-pane .work-experience > h2 {
+      margin:0 0 18px !important;
+      color:var(--text) !important;
+      font-size:20px !important;
+      line-height:1.35 !important;
+      font-weight:550 !important;
+    }
+
+    .browser-mode :is(#work,#about).active-pane .profile-about-copy .intro {
+      max-width:68ch !important;
+      color:var(--muted) !important;
+      font-size:clamp(16px,2vw,19px) !important;
+      line-height:1.65 !important;
+    }
+
+    .browser-mode :is(#work,#about).active-pane .profile-about-copy .intro a {
+      color:inherit !important;
+      text-decoration:underline !important;
+      text-underline-offset:3px;
+    }
+
+    .browser-mode :is(#work,#about).active-pane .about-photo-grid {
+      gap:14px !important;
+      margin-top:24px !important;
+    }
+
+    .browser-mode :is(#work,#about).active-pane .about-photo-grid img {
+      border-radius:10px !important;
+    }
+
+    .resume-entries {
+      display:grid;
+      gap:24px;
+      margin-top:30px;
+      --resume-date-width:clamp(145px,23vw,194px);
+      --resume-column-gap:18px;
+    }
+
+    .resume-entry > summary {
+      display:grid;
+      grid-template-columns:var(--resume-date-width) minmax(0,1fr) auto;
+      align-items:start;
+      gap:var(--resume-column-gap);
+      padding:3px 0;
+      color:var(--text);
+      cursor:pointer;
+      list-style:none;
+    }
+
+    .resume-entry > summary::-webkit-details-marker {display:none;}
+
+    .resume-date,
+    .resume-role {
+      display:block;
+      color:var(--muted);
+      font-size:clamp(15px,2vw,18px);
+    }
+
+    .resume-company {
+      display:block;
+      margin-bottom:4px;
+      color:var(--text);
+      font-size:clamp(17px,2.25vw,21px);
+      font-weight:550;
+      overflow-wrap:anywhere;
+    }
+
+    .resume-indicator {
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.2;
+    }
+
+    .resume-entry[open] .resume-indicator {transform:rotate(45deg);}
+
+    .resume-entry > ul {
+      max-width:66ch;
+      margin:10px 0 0 calc(var(--resume-date-width) + var(--resume-column-gap));
+      padding-left:18px;
+      color:var(--muted);
+      font-size:.93rem;
+      line-height:1.6;
+    }
+
+    .resume-entry li + li {margin-top:5px;}
+
+    @media(max-width:640px){
+      .browser-mode:has(:is(#work,#about).active-pane) :is(#work,#about).active-pane {
+        padding:34px 18px 64px !important;
+      }
+
+      .browser-mode :is(#work,#about).active-pane > .experience-profile {
+        margin-bottom:44px !important;
+      }
+
+      .browser-mode :is(#work,#about).active-pane .profile-about {
+        margin-bottom:44px !important;
+      }
+
+      .resume-entries {gap:19px;margin-top:20px;}
+
+      .resume-entry > summary {
+        grid-template-columns:minmax(0,1fr) auto;
+        gap:4px 12px;
+      }
+
+      .resume-date {grid-column:1/-1;font-size:.8rem;}
+      .resume-entry > ul {margin-left:0;}
+    }
   </style>
   <link rel="stylesheet" href="project-windows.css">
   <link rel="stylesheet" href="onset-assets/case-study.css">
@@ -10249,22 +10407,26 @@
           </div>
         </header>
         <section class="profile-about" aria-labelledby="profile-about-title">
-          <h2 id="profile-about-title">About me</h2>
+          <h2 id="profile-about-title">About</h2>
           <div class="profile-about-copy"></div>
           <div class="about-photo-grid"></div>
           <div class="profile-contact-row"></div>
         </section>
         <section class="work-experience" aria-labelledby="work-experience-title">
-          <p class="section-label" id="work-experience-title">Work Experience</p>
-          <div class="experience-list">
+          <h2 id="work-experience-title">Work Experience</h2>
+          <div class="resume-entries">
             ${experiences.map((experience) => `
-              <article class="experience-item"${experience.company === 'Intuit' ? ' id="runway"' : ''}>
-                <div class="experience-date">${experience.date}</div>
-                <div class="experience-content">
-                  <h3 class="experience-title">${experience.role}<span class="experience-company-inline"> at ${experience.company}</span></h3>
-                  <ul class="experience-bullets">${experience.bullets.map((bullet) => `<li>${bullet}</li>`).join('')}</ul>
-                </div>
-              </article>
+              <details class="resume-entry"${experience.company === 'Intuit' ? ' id="runway"' : ''}>
+                <summary>
+                  <span class="resume-date">${experience.date}</span>
+                  <span>
+                    <span class="resume-company">${experience.company}</span>
+                    <span class="resume-role">${experience.role}</span>
+                  </span>
+                  <span class="resume-indicator" aria-hidden="true">+</span>
+                </summary>
+                <ul>${experience.bullets.map((bullet) => `<li>${bullet}</li>`).join('')}</ul>
+              </details>
             `).join('')}
           </div>
         </section>
