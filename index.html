@@ -6122,10 +6122,10 @@
     .browser-mode #projects.active-pane .project-details-preserved{
       display:none !important;
     }
-    .browser-mode #projects.active-pane details{
+    .browser-mode #projects.active-pane details:not(.project-inline-details){
       display:none !important;
     }
-    .browser-mode #projects.active-pane details > summary{
+    .browser-mode #projects.active-pane details:not(.project-inline-details) > summary{
       display:none !important;
     }
     .browser-mode #projects.active-pane .project-card-description{
@@ -10376,96 +10376,38 @@
     `;
     otherGrid.insertAdjacentElement('afterend',consultingSection);
 
-    const projectDialog = document.createElement('dialog');
-    projectDialog.className = 'project-preview-dialog';
-    projectDialog.setAttribute('aria-labelledby','project-preview-title');
-    projectDialog.innerHTML = `
-      <div class="project-window">
-        <header class="project-window-bar">
-          <div class="project-window-controls" role="group" aria-label="Project window controls">
-            <button type="button" data-window="close" aria-label="Close project" autofocus><span aria-hidden="true">×</span></button>
-            <button type="button" data-window="minimize" aria-label="Minimize project"><span aria-hidden="true">−</span></button>
-            <button type="button" data-window="maximize" aria-label="Maximize project" aria-pressed="false"><span aria-hidden="true">↗</span></button>
-          </div>
-          <p class="project-window-caption" aria-hidden="true"></p>
-        </header>
-        <div class="project-window-layout">
-          <div class="project-window-body" tabindex="0" role="region" aria-label="Project preview"></div>
-          <nav class="project-window-index" aria-label="Browse projects">
-            <h3>Projects</h3>
-            <div class="project-window-index-list"></div>
-          </nav>
-        </div>
-      </div>
-    `;
-    const restoreProject = document.createElement('button');
-    restoreProject.type = 'button';
-    restoreProject.className = 'project-window-dock';
-    restoreProject.hidden = true;
-    document.body.append(projectDialog,restoreProject);
-
-    const windowBody = projectDialog.querySelector('.project-window-body');
-    const windowIndex = projectDialog.querySelector('.project-window-index-list');
-    let selectedIndexButton = null;
-    const maximizeProject = projectDialog.querySelector('[data-window="maximize"]');
+    const projectPreview = document.createElement('section');
+    projectPreview.id = 'project-preview';
+    projectPreview.className = 'project-inline-preview';
+    projectPreview.setAttribute('aria-labelledby','project-inline-title');
     const reducedProjectMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let activeTile = null;
-    let windowTransition = null;
-    let closingProject = false;
+    let activeProjectTile = null;
 
-    function animateProjectWindow(bounds,opening){
-      if (reducedProjectMotion.matches || !bounds.width || !bounds.height) return null;
-      const windowBounds = projectDialog.getBoundingClientRect();
-      const x = bounds.left + bounds.width / 2 - windowBounds.left - windowBounds.width / 2;
-      const y = bounds.top + bounds.height / 2 - windowBounds.top - windowBounds.height / 2;
-      const small = {
-        transform:`translate(${x}px,${y}px) scale(${bounds.width / windowBounds.width},${bounds.height / windowBounds.height})`,
-        opacity:.6
-      };
-      const full = {transform:'none',opacity:1};
-      return projectDialog.animate(opening ? [small,full] : [full,small],{
-        duration:opening ? 270 : 190,
-        easing:'cubic-bezier(.2,.75,.25,1)'
-      });
+    function placeProjectPreview(){
+      const grid = activeProjectTile.parentElement;
+      const tiles = [...grid.querySelectorAll(':scope > .project-preview-tile')];
+      const columns = Number(getComputedStyle(grid).getPropertyValue('--project-columns')) || 1;
+      const rowEnd = Math.min(tiles.length - 1, (Math.floor(tiles.indexOf(activeProjectTile) / columns) + 1) * columns - 1);
+      const anchor = tiles[rowEnd];
+      if (anchor.nextElementSibling !== projectPreview) anchor.after(projectPreview);
     }
 
-    function presentProjectWindow(origin){
-      const bounds = origin.getBoundingClientRect();
-      restoreProject.hidden = true;
-      projectDialog.showModal();
-      windowTransition = animateProjectWindow(bounds,true);
+    function closeProjectPreview(restoreFocus = false){
+      const button = activeProjectTile?.querySelector('button');
+      button?.setAttribute('aria-expanded','false');
+      button?.removeAttribute('aria-controls');
+      projectPreview.remove();
+      activeProjectTile = null;
+      if (restoreFocus) button?.focus();
     }
 
-    async function dismissProjectWindow(minimize = false){
-      if (!projectDialog.open || closingProject) return;
-      closingProject = true;
-      windowTransition?.cancel();
-      if (minimize) restoreProject.hidden = false;
-      const target = minimize ? restoreProject : activeTile;
-      windowTransition = animateProjectWindow(target.getBoundingClientRect(),false);
-      try {
-        await windowTransition?.finished;
-      } finally {
-        projectDialog.close();
-        target.focus({preventScroll:true});
-        closingProject = false;
-      }
-    }
-
-    projectDialog.querySelector('[data-window="close"]').addEventListener('click',() => dismissProjectWindow());
-    projectDialog.querySelector('[data-window="minimize"]').addEventListener('click',() => dismissProjectWindow(true));
-    maximizeProject.addEventListener('click',() => {
-      const expanded = projectDialog.classList.toggle('is-maximized');
-      maximizeProject.setAttribute('aria-pressed',String(expanded));
-      maximizeProject.setAttribute('aria-label',expanded ? 'Restore window size' : 'Maximize project');
-    });
-    restoreProject.addEventListener('click',() => presentProjectWindow(restoreProject));
-    projectDialog.addEventListener('cancel',event => {
+    new ResizeObserver(() => {
+      if (activeProjectTile && projectsSection.classList.contains('active-pane')) placeProjectPreview();
+    }).observe(projectsSection);
+    projectsSection.addEventListener('keydown',event => {
+      if (event.key !== 'Escape' || !activeProjectTile) return;
       event.preventDefault();
-      dismissProjectWindow();
-    });
-    projectDialog.addEventListener('click',event => {
-      if (event.target === projectDialog) dismissProjectWindow();
+      closeProjectPreview(true);
     });
 
     function projectWindowElement(tag,className,text){
@@ -10528,7 +10470,7 @@
       tile.style.setProperty('--project-accent',accent);
       const button = projectWindowElement('button');
       button.type = 'button';
-      button.setAttribute('aria-haspopup','dialog');
+      button.setAttribute('aria-expanded','false');
       const hero = images[0];
       if (hero){
         const frame = projectWindowElement('span','project-tile-image');
@@ -10539,45 +10481,30 @@
         button.appendChild(frame);
       }
       const titleRow = projectWindowElement('span','project-tile-heading');
-      const arrow = projectWindowElement('span','project-tile-arrow','↗');
+      const arrow = projectWindowElement('span','project-tile-arrow','+');
       arrow.setAttribute('aria-hidden','true');
       titleRow.append(projectWindowElement('span','project-tile-name',name),arrow);
-      button.append(titleRow,projectWindowElement('span','project-tile-category',category),
-        projectWindowElement('span','project-tile-description',description));
+      button.append(titleRow,projectWindowElement('span','project-tile-category',category));
       tile.appendChild(button);
       item.replaceWith(tile);
 
-      const indexButton = projectWindowElement('button','project-index-button');
-      indexButton.type = 'button';
-      if (hero){
-        const icon = projectWindowImage(hero);
-        icon.alt = '';
-        icon.loading = 'lazy';
-        indexButton.appendChild(icon);
-      }
-      indexButton.append(projectWindowElement('span',null,name));
-      windowIndex.appendChild(indexButton);
-
-      function selectProject(){
-        if (closingProject) return;
-        const alreadyOpen = projectDialog.open;
-        activeTile = button;
-        selectedIndexButton?.removeAttribute('aria-current');
-        selectedIndexButton = indexButton;
-        indexButton.setAttribute('aria-current','true');
-        projectDialog.style.setProperty('--project-accent',accent);
-        if (!alreadyOpen){
-          projectDialog.classList.remove('is-maximized');
-          maximizeProject.setAttribute('aria-pressed','false');
-          maximizeProject.setAttribute('aria-label','Maximize project');
+      button.addEventListener('click',() => {
+        if (activeProjectTile === tile){
+          closeProjectPreview(true);
+          return;
         }
-        restoreProject.textContent = 'Restore ' + name;
-        projectDialog.querySelector('.project-window-caption').textContent = name;
+
+        closeProjectPreview();
+        activeProjectTile = tile;
+        button.setAttribute('aria-expanded','true');
+        button.setAttribute('aria-controls',projectPreview.id);
+        projectPreview.style.setProperty('--project-accent',accent);
 
         const content = projectWindowElement('article','project-window-content');
         const introBlock = projectWindowElement('header','project-window-intro');
         const title = projectWindowElement('h2',null,name);
-        title.id = 'project-preview-title';
+        title.id = 'project-inline-title';
+        title.tabIndex = -1;
         introBlock.append(projectWindowElement('p','project-window-category',category),title,
           projectWindowElement('p',null,description));
         content.appendChild(introBlock);
@@ -10601,13 +10528,15 @@
           resources.querySelector('a[href="#onset"]')?.addEventListener('click',event => {
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
-            projectDialog.close();
+            closeProjectPreview();
             showPane('onset');
             document.getElementById('onset-title')?.focus({preventScroll:true});
           });
           content.appendChild(resources);
         }
 
+        const details = projectWindowElement('details','project-inline-details');
+        details.appendChild(projectWindowElement('summary',null,'More details'));
         if (onset){
           onset.querySelectorAll('.onset-chapter').forEach(chapter => {
             const section = chapter.cloneNode(true);
@@ -10615,7 +10544,7 @@
             section.removeAttribute('aria-labelledby');
             const originalHeading = section.querySelector('h2');
             originalHeading.replaceWith(projectWindowElement('h3',null,originalHeading.textContent));
-            content.appendChild(section);
+            details.appendChild(section);
           });
         } else {
           const supportingImages = images.slice(1);
@@ -10628,20 +10557,26 @@
             note.querySelectorAll(':scope > p, :scope > a').forEach(child => section.appendChild(child.cloneNode(true)));
             const image = supportingImages.shift();
             if (image) section.appendChild(projectWindowImage(image));
-            content.appendChild(section);
+            details.appendChild(section);
           });
-          supportingImages.forEach(image => content.appendChild(projectWindowImage(image)));
+          supportingImages.forEach(image => details.appendChild(projectWindowImage(image)));
         }
 
-        const heroClass = 'project-window-hero' + (item.id === 'runway-project' || item.id === 'echo' ? ' is-logo' : onset ? ' is-onset' : '');
-        windowBody.replaceChildren(...(hero ? [projectWindowImage(hero,heroClass),content] : [content]));
-        if (!alreadyOpen) presentProjectWindow(button);
-        windowBody.scrollTop = 0;
-        indexButton.scrollIntoView({block:'nearest',inline:'nearest',container:'nearest'});
-      }
-
-      button.addEventListener('click',selectProject);
-      indexButton.addEventListener('click',selectProject);
+        const close = projectWindowElement('button','project-inline-close','×');
+        close.type = 'button';
+        close.setAttribute('aria-label','Close project preview');
+        close.addEventListener('click',() => closeProjectPreview(true));
+        const previewRow = projectWindowElement('div','project-inline-main');
+        if (hero) previewRow.appendChild(projectWindowImage(hero,'project-inline-hero'));
+        previewRow.appendChild(content);
+        projectPreview.replaceChildren(close,previewRow);
+        if (details.children.length > 1) projectPreview.appendChild(details);
+        placeProjectPreview();
+        title.focus({preventScroll:true});
+        if (projectPreview.getBoundingClientRect().top >= window.innerHeight * .75){
+          projectPreview.scrollIntoView({block:'start',behavior:reducedProjectMotion.matches ? 'instant' : 'smooth'});
+        }
+      });
     });
 
     const initialId = requestedHashId;
