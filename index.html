@@ -8912,7 +8912,6 @@
               <div><h3>Onset</h3></div>
             </div>
             <p class="project-card-description">A performance bar built for climbing.</p>
-            <div class="links project-links-static"><a href="#onset">read case study</a></div>
           </div>
         </article>
 
@@ -10387,15 +10386,16 @@
       const grid = activeProjectTile.parentElement;
       const tiles = [...grid.querySelectorAll(':scope > .project-preview-tile')];
       const columns = Number(getComputedStyle(grid).getPropertyValue('--project-columns')) || 1;
-      const rowEnd = Math.min(tiles.length - 1, (Math.floor(tiles.indexOf(activeProjectTile) / columns) + 1) * columns - 1);
-      const anchor = tiles[rowEnd];
-      if (anchor.nextElementSibling !== projectPreview) anchor.after(projectPreview);
+      const rowStart = Math.floor(tiles.indexOf(activeProjectTile) / columns) * columns;
+      const anchor = tiles[rowStart];
+      if (anchor.previousElementSibling !== projectPreview) anchor.before(projectPreview);
     }
 
     function closeProjectPreview(restoreFocus = false){
       const button = activeProjectTile?.querySelector('button');
       button?.setAttribute('aria-expanded','false');
       button?.removeAttribute('aria-controls');
+      if (activeProjectTile) activeProjectTile.hidden = false;
       projectPreview.remove();
       activeProjectTile = null;
       if (restoreFocus) button?.focus();
@@ -10448,18 +10448,21 @@
       const accent = projectAccents[item.id || name] || '#836c4c';
       const images = [...item.querySelectorAll('.entry-media')];
       if (!images.length && item.classList.contains('consulting-card')) images.push(item.querySelector('img'));
-      const intro = item.querySelector('.project-card-description, .consulting-card > p');
-      const description = intro?.textContent.trim() || item.querySelector('.process .note-section p')?.textContent.trim() || '';
+      const onset = item.id === 'onset-project' ? document.getElementById('onset') : null;
+      const onsetOverview = onset?.querySelector('#onset-overview + p');
+      const intro = onsetOverview || item.querySelector('.project-card-description, .consulting-card > p, .process .note-section p');
+      const description = intro?.textContent.trim() || '';
       const runway = item.id === 'runway-project' ? experienceGrid.querySelector('#runway') : null;
       const notes = [...(runway || item).querySelectorAll('.note-section')];
-      const onset = item.id === 'onset-project' ? document.getElementById('onset') : null;
       const links = new Map();
+      const prototype = onset?.querySelector('.onset-header a[href]');
+      if (prototype) links.set(prototype.href,prototype);
       item.querySelectorAll('a[href]').forEach(link => {
         const label = link.textContent.trim();
         if (label && !links.has(link.href)) links.set(link.href,link);
       });
       const artworkLink = item.querySelector('a:has(img.entry-media)');
-      if (artworkLink && !links.has(artworkLink.href)){
+      if (artworkLink && !onset && !links.has(artworkLink.href)){
         const link = artworkLink.cloneNode(false);
         link.textContent = 'view project';
         links.set(link.href,link);
@@ -10496,6 +10499,7 @@
 
         closeProjectPreview();
         activeProjectTile = tile;
+        tile.hidden = true;
         button.setAttribute('aria-expanded','true');
         button.setAttribute('aria-controls',projectPreview.id);
         projectPreview.style.setProperty('--project-accent',accent);
@@ -10525,25 +10529,25 @@
         if (links.size){
           const resources = projectWindowElement('div','project-window-links');
           resources.append(...[...links.values()].map(link => link.cloneNode(true)));
-          resources.querySelector('a[href="#onset"]')?.addEventListener('click',event => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            closeProjectPreview();
-            showPane('onset');
-            document.getElementById('onset-title')?.focus({preventScroll:true});
-          });
           content.appendChild(resources);
         }
 
         const details = projectWindowElement('details','project-inline-details');
-        details.appendChild(projectWindowElement('summary',null,'More details'));
+        details.open = true;
+        details.appendChild(projectWindowElement('summary',null,'Project details'));
         if (onset){
           onset.querySelectorAll('.onset-chapter').forEach(chapter => {
             const section = chapter.cloneNode(true);
             section.className = 'project-window-section';
             section.removeAttribute('aria-labelledby');
             const originalHeading = section.querySelector('h2');
-            originalHeading.replaceWith(projectWindowElement('h3',null,originalHeading.textContent));
+            if (originalHeading.id === 'onset-overview'){
+              section.querySelector(':scope > h2 + p')?.remove();
+              section.querySelector(':scope > .onset-label')?.remove();
+              originalHeading.remove();
+            } else {
+              originalHeading.replaceWith(projectWindowElement('h3',null,originalHeading.textContent));
+            }
             details.appendChild(section);
           });
         } else {
@@ -10554,10 +10558,12 @@
             const section = projectWindowElement('section','project-window-section');
             const noteTitle = { 'Brief overview':'Overview', 'Contribution':/research/i.test(note.textContent) ? 'Research & development' : 'Development & contribution', 'Outcome':'Impact & outcome' };
             section.append(projectWindowElement('h3',null,noteTitle[label] || label));
-            note.querySelectorAll(':scope > p, :scope > a').forEach(child => section.appendChild(child.cloneNode(true)));
+            note.querySelectorAll(':scope > p, :scope > a').forEach(child => {
+              if (child.textContent.trim() !== description) section.appendChild(child.cloneNode(true));
+            });
             const image = supportingImages.shift();
             if (image) section.appendChild(projectWindowImage(image));
-            details.appendChild(section);
+            if (section.children.length > 1) details.appendChild(section);
           });
           supportingImages.forEach(image => details.appendChild(projectWindowImage(image)));
         }
