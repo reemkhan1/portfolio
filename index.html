@@ -8474,36 +8474,8 @@
       border-radius:8px;
     }
 
-    .organization-logo-grid button img.bloom-mark {
-      object-fit:cover;
-      border-radius:6px;
-    }
-
     .organization-logo-grid {
-      grid-template-columns:repeat(7,minmax(0,1fr));
-    }
-
-    .organizations-section img.bloom-mark {
-      filter:url(#organization-logo-remove-white);
-    }
-
-    body:not(.light-mode) .organizations-section img.bloom-mark {
-      filter:url(#organization-logo-remove-white) invert(.92) hue-rotate(180deg);
-    }
-
-    .browser-mode :is(#work, #about).active-pane .organization-reveal-panel .organization-card:has(.bloom-mark) .bloom-gallery {
-      display:grid !important;
-      grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr)) !important;
-      max-width:545px;
-      gap:7px !important;
-    }
-
-    .browser-mode :is(#work, #about).active-pane .organization-reveal-panel .organization-card:has(.bloom-mark) .bloom-gallery img {
-      width:100% !important;
-      height:auto !important;
-      aspect-ratio:1 / 1;
-      object-fit:contain !important;
-      object-position:center;
+      grid-template-columns:repeat(6,minmax(0,1fr));
     }
 
     .organization-reveal-panel img[src="spark-sc-community.jpg"] {
@@ -8527,10 +8499,6 @@
     <defs>
       <filter id="organization-logo-remove-black" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  6 6 6 0 -1" result="foreground"/>
-        <feComposite in="SourceGraphic" in2="foreground" operator="in"/>
-      </filter>
-      <filter id="organization-logo-remove-white" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -3 -3 -3 0 8.8" result="foreground"/>
         <feComposite in="SourceGraphic" in2="foreground" operator="in"/>
       </filter>
     </defs>
@@ -8662,23 +8630,6 @@
                 <p>Founded and prototyped Reconstruct, a community platform for sharing reusable construction materials.</p>
               </article>
 
-              <article class="organization-card rare-card">
-                <div class="organization-media-row organization-media-row-wide">
-                  <div class="bloom-gallery" aria-label="Bloom community and mentorship photos">
-                    <img src="bloom-1.webp" loading="lazy" alt="Bloom community members displaying student-designed tote bags">
-                    <img src="bloom-2.png" loading="lazy" alt="Bloom volunteers at a student community event">
-                    <img src="bloom-3.png" loading="lazy" alt="Bloom community members posing with a decorated frame">
-                    <img src="bloom-4.png" loading="lazy" alt="Bloom student community event outdoors">
-                    <img src="bloom-5.png" loading="lazy" alt="Bloom community members at a mentorship event">
-                  </div>
-                </div>
-                <div class="organization-title-lockup">
-                  <img class="organization-mark bloom-mark" src="bloom-logo.png" alt="">
-                  <h4>Bloom</h4>
-                </div>
-                <p class="organization-role">Student-led impact and mentorship</p>
-                <p>Helped grow a student community centered on mentorship, leadership, and belonging.</p>
-              </article>
             </div>
           </section>
         </div>
@@ -10438,7 +10389,13 @@
           </div>
           <p class="project-window-caption" aria-hidden="true"></p>
         </header>
-        <div class="project-window-body" tabindex="0" role="region" aria-label="Project case study"></div>
+        <div class="project-window-layout">
+          <div class="project-window-body" tabindex="0" role="region" aria-label="Project preview"></div>
+          <nav class="project-window-index" aria-label="Browse projects">
+            <h3>Projects</h3>
+            <div class="project-window-index-list"></div>
+          </nav>
+        </div>
       </div>
     `;
     const restoreProject = document.createElement('button');
@@ -10448,6 +10405,8 @@
     document.body.append(projectDialog,restoreProject);
 
     const windowBody = projectDialog.querySelector('.project-window-body');
+    const windowIndex = projectDialog.querySelector('.project-window-index-list');
+    let selectedIndexButton = null;
     const maximizeProject = projectDialog.querySelector('[data-window="maximize"]');
     const reducedProjectMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let activeTile = null;
@@ -10588,12 +10547,30 @@
       tile.appendChild(button);
       item.replaceWith(tile);
 
-      button.addEventListener('click',() => {
+      const indexButton = projectWindowElement('button','project-index-button');
+      indexButton.type = 'button';
+      if (hero){
+        const icon = projectWindowImage(hero);
+        icon.alt = '';
+        icon.loading = 'lazy';
+        indexButton.appendChild(icon);
+      }
+      indexButton.append(projectWindowElement('span',null,name));
+      windowIndex.appendChild(indexButton);
+
+      function selectProject(){
+        if (closingProject) return;
+        const alreadyOpen = projectDialog.open;
         activeTile = button;
+        selectedIndexButton?.removeAttribute('aria-current');
+        selectedIndexButton = indexButton;
+        indexButton.setAttribute('aria-current','true');
         projectDialog.style.setProperty('--project-accent',accent);
-        projectDialog.classList.remove('is-maximized');
-        maximizeProject.setAttribute('aria-pressed','false');
-        maximizeProject.setAttribute('aria-label','Maximize project');
+        if (!alreadyOpen){
+          projectDialog.classList.remove('is-maximized');
+          maximizeProject.setAttribute('aria-pressed','false');
+          maximizeProject.setAttribute('aria-label','Maximize project');
+        }
         restoreProject.textContent = 'Restore ' + name;
         projectDialog.querySelector('.project-window-caption').textContent = name;
 
@@ -10658,9 +10635,13 @@
 
         const heroClass = 'project-window-hero' + (item.id === 'runway-project' || item.id === 'echo' ? ' is-logo' : onset ? ' is-onset' : '');
         windowBody.replaceChildren(...(hero ? [projectWindowImage(hero,heroClass),content] : [content]));
+        if (!alreadyOpen) presentProjectWindow(button);
         windowBody.scrollTop = 0;
-        presentProjectWindow(button);
-      });
+        indexButton.scrollIntoView({block:'nearest',inline:'nearest',container:'nearest'});
+      }
+
+      button.addEventListener('click',selectProject);
+      indexButton.addEventListener('click',selectProject);
     });
 
     const initialId = requestedHashId;
