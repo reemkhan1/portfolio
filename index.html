@@ -8499,99 +8499,136 @@
       text-transform:none !important;
     }
 
-    .browser-mode:has(:is(#work,#about).active-pane) :is(#work,#about).active-pane {
+
+    .browser-mode.light-mode:has(#work.active-pane) {
+      --bg:#fff !important;
+      --text:#171717 !important;
+      --muted:#626262 !important;
+      --line:#e7e7e7 !important;
+      background:#fff !important;
+    }
+
+    .browser-mode:has(#work.active-pane) #work.active-pane {
       width:100% !important;
-      max-width:920px !important;
-      margin-inline:auto !important;
-      padding:52px 24px 84px !important;
+      max-width:752px !important;
+      padding:40px 24px 72px !important;
     }
 
-    .browser-mode :is(#work,#about).active-pane > .experience-profile {
+    .browser-mode #work.active-pane > .experience-profile {
       align-items:center !important;
+      gap:20px !important;
+      margin:0 !important;
       max-width:none !important;
-      gap:clamp(16px,3vw,27px) !important;
-      margin:0 0 62px !important;
     }
 
-    .browser-mode :is(#work,#about).active-pane > .experience-profile > .experience-profile-photo {
-      width:clamp(88px,13vw,132px) !important;
-      height:clamp(88px,13vw,132px) !important;
-      flex:0 0 auto !important;
+    .browser-mode #work.active-pane > .experience-profile > .experience-profile-photo {
+      width:106px !important;
+      height:106px !important;
+      flex:0 0 106px !important;
       translate:none;
     }
 
-    .browser-mode :is(#work,#about).active-pane .experience-profile-copy h1 {
-      font-size:clamp(28px,4vw,39px) !important;
-      font-weight:500 !important;
-      letter-spacing:-.035em !important;
-      line-height:1.12 !important;
+    .browser-mode #work.active-pane .experience-profile-copy h1 {
+      font-size:clamp(23px,4vw,28px) !important;
+      line-height:1.15 !important;
+      font-weight:450 !important;
+      letter-spacing:-.025em !important;
     }
 
-    .browser-mode :is(#work,#about).active-pane .experience-profile-subtitle {
-      margin:6px 0 0 !important;
-      font-size:clamp(15px,2.2vw,20px) !important;
+    .browser-mode #work.active-pane .experience-profile-subtitle {
+      margin:4px 0 0 !important;
+      font-size:15px !important;
+      font-weight:400 !important;
       line-height:1.4 !important;
       color:var(--muted) !important;
     }
 
-    .browser-mode :is(#work,#about).active-pane .experience-profile-site {
+    .browser-mode #work.active-pane .experience-profile-site {
       display:inline-block !important;
-      margin-top:8px !important;
-      padding:5px 12px !important;
+      margin-top:6px !important;
+      padding:3px 10px !important;
       border-radius:999px !important;
-      background:color-mix(in srgb,var(--text) 7%,var(--bg)) !important;
+      background:color-mix(in srgb,var(--text) 6%,var(--bg)) !important;
+      font-size:13px !important;
+      color:var(--muted) !important;
     }
 
-    .browser-mode :is(#work,#about).active-pane .profile-about {
-      margin:0 0 64px !important;
+    .browser-mode #work.active-pane > :is(.profile-about,.profile-patents,.work-experience) {
+      margin:44px 0 0 !important;
     }
 
-    .browser-mode :is(#work,#about).active-pane .profile-about > h2,
-    .browser-mode #work.active-pane .work-experience > h2 {
+    .browser-mode #work.active-pane :is(.profile-about,.profile-patents,.work-experience) > h2 {
       margin:0 0 18px !important;
       color:var(--text) !important;
-      font-size:20px !important;
-      line-height:1.35 !important;
-      font-weight:550 !important;
+      font-size:17px !important;
+      font-weight:450 !important;
+      line-height:1.4 !important;
     }
 
-    .browser-mode :is(#work,#about).active-pane .profile-about-copy .intro {
+    .browser-mode #work.active-pane .profile-about-copy .intro {
       max-width:68ch !important;
       color:var(--muted) !important;
-      font-size:clamp(16px,2vw,19px) !important;
+      font-size:15px !important;
+      font-weight:400 !important;
       line-height:1.65 !important;
     }
 
-    .browser-mode :is(#work,#about).active-pane .profile-about-copy .intro a {
+    .browser-mode #work.active-pane .profile-about-copy .intro a {
       color:inherit !important;
       text-decoration:underline !important;
       text-underline-offset:3px;
     }
 
-    .browser-mode :is(#work,#about).active-pane .about-photo-grid {
-      gap:14px !important;
-      margin-top:24px !important;
+    .profile-patent-list,
+    .resume-entries {
+      display:grid;
+      gap:28px;
     }
 
-    .browser-mode :is(#work,#about).active-pane .about-photo-grid img {
-      border-radius:10px !important;
+    .profile-patent-list h3,
+    .resume-company {
+      display:block;
+      margin:0 0 5px;
+      color:var(--text);
+      font-size:15px;
+      font-weight:450;
+      overflow-wrap:anywhere;
+    }
+
+    .profile-patent-list p,
+    .resume-date,
+    .resume-role {
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+      font-weight:400;
+    }
+
+    .profile-patent-list strong {font-weight:450;}
+
+    .profile-outbound {
+      margin-left:4px;
+      font-size:.78em;
+      white-space:nowrap;
+      vertical-align:.09em;
+    }
+
+    .profile-patent-list a:hover,
+    .resume-company a:hover {
+      text-decoration:underline;
+      text-underline-offset:3px;
     }
 
     .resume-entries {
-      display:grid;
-      gap:24px;
-      margin-top:30px;
-      --resume-date-width:clamp(145px,23vw,194px);
-      --resume-column-gap:18px;
+      --resume-date-width:150px;
+      --resume-column-gap:16px;
     }
 
     .resume-entry > summary {
       display:grid;
       grid-template-columns:var(--resume-date-width) minmax(0,1fr);
-      align-items:start;
       gap:var(--resume-column-gap);
-      padding:3px 0;
-      color:var(--text);
+      align-items:start;
       cursor:pointer;
       list-style:none;
     }
@@ -8599,78 +8636,52 @@
     .resume-entry > summary::-webkit-details-marker {display:none;}
     .resume-entry > summary::after {content:none !important;}
 
-    .resume-date,
-    .resume-role {
-      display:block;
-      color:var(--muted);
-      font-size:clamp(15px,2vw,18px);
-    }
-
-    .resume-company {
-      display:block;
-      margin-bottom:4px;
-      color:var(--text);
-      font-size:clamp(17px,2.25vw,21px);
-      font-weight:550;
-      overflow-wrap:anywhere;
-    }
+    .resume-role {display:block;}
 
     .resume-indicator {
       display:inline-block;
-      margin-left:4px;
+      margin-left:5px;
       color:var(--muted);
-      font-size:1.15em;
+      font-size:1.1em;
       line-height:1;
-      vertical-align:-.03em;
     }
 
     .resume-entry[open] .resume-indicator {transform:rotate(90deg);}
 
     .resume-entry > ul {
       max-width:66ch;
-      margin:10px 0 0 calc(var(--resume-date-width) + var(--resume-column-gap));
-      padding-left:18px;
+      margin:8px 0 0 calc(var(--resume-date-width) + var(--resume-column-gap));
+      padding-left:16px;
       color:var(--muted);
-      font-size:.93rem;
+      font-size:14px;
       line-height:1.6;
     }
 
     .resume-entry li + li {margin-top:5px;}
 
-    @media(max-width:640px){
-      .browser-mode:has(:is(#work,#about).active-pane) :is(#work,#about).active-pane {
-        padding:34px 18px 64px !important;
-      }
-
-      .browser-mode :is(#work,#about).active-pane > .experience-profile {
-        margin-bottom:44px !important;
-      }
-
-      .browser-mode :is(#work,#about).active-pane .profile-about {
-        margin-bottom:44px !important;
-      }
-
-      .resume-entries {gap:19px;margin-top:20px;}
-
-      .resume-entry > summary {
-        grid-template-columns:minmax(0,1fr);
-        gap:4px;
-      }
-
-      .resume-date {grid-column:1/-1;font-size:.8rem;}
-      .resume-entry > ul {margin-left:0;}
-    }
-
-    .browser-mode :is(#work,#about).active-pane .experience-profile-copy .profile-about-copy {
-      margin-top:14px;
-    }
-
-    .browser-mode :is(#work,#about).active-pane .experience-profile-copy .intro {
-      font-size:clamp(15px,1.8vw,18px) !important;
-    }
-
     .browser-mode #work.active-pane > .about-photo-grid {
-      margin-top:58px !important;
+      gap:10px !important;
+      margin-top:44px !important;
+    }
+
+    .browser-mode #work.active-pane .about-photo-grid img {border-radius:8px !important;}
+
+    @media(max-width:540px){
+      .browser-mode:has(#work.active-pane) #work.active-pane {
+        padding:30px 18px 60px !important;
+      }
+
+      .browser-mode #work.active-pane > .experience-profile {gap:14px !important;}
+
+      .browser-mode #work.active-pane > .experience-profile > .experience-profile-photo {
+        width:82px !important;
+        height:82px !important;
+        flex-basis:82px !important;
+      }
+
+      .browser-mode #work.active-pane .experience-profile-subtitle {font-size:13px !important;}
+      .resume-entries {--resume-date-width:104px;--resume-column-gap:12px;}
+      .resume-date {font-size:12px;}
     }
   </style>
   <link rel="stylesheet" href="project-windows.css">
@@ -10360,6 +10371,7 @@
     const experiences = [
       {
         company: 'Georgia Institute of Technology',
+        url: 'https://jessethomason.com/',
         role: 'Product Development &amp; Researcher',
         date: 'Aug 2026 – Present',
         bullets: ['At GLAMOR Lab (PI: Dr. Jesse Thomason), I’m building a patient-facing AI application that converts silent lip movements into candidate text transcriptions and synthesizes selected phrases using personalized voice cloning, supporting post-laryngectomy communication and clinical research with Keck School of Medicine.']
@@ -10372,6 +10384,7 @@
       },
       {
         company: 'Blue Modern Advisory Consulting',
+        url: 'https://www.bluemodernadvisory.com/',
         role: 'Product and GTM Engineer',
         date: 'Jan 2026 – Present',
         bullets: [
@@ -10381,30 +10394,35 @@
       },
       {
         company: 'Intuit',
+        url: 'https://www.intuit.com/company/',
         role: 'Product Manager, Contract',
         date: 'Jan 2026 – May 2026',
         bullets: ['Spearheaded product strategy, user research, and development of Runway, delivering a functional cash-flow simulation prototype for small businesses.']
       },
       {
         company: 'Aluna Coaching + Retreats',
+        url: 'https://www.xn--alna-1ra.com/',
         role: 'Business Development and Growth',
         date: 'June 2025 – Present',
         bullets: ['Drove and scaled client acquisition through high-impact content, digital marketing, targeted outreach, and data-driven campaigns.']
       },
       {
         company: 'Charmaine Hamp Coaching',
+        url: 'https://www.charmainehamp.com/',
         role: 'Head of Growth',
         date: 'May 2025 – Present',
         bullets: ['Led growth and social media initiatives to strengthen brand positioning, increase audience engagement, support client acquisition, and generate leads.']
       },
       {
         company: 'DiscoverSTEM',
+        url: 'https://discoverstem.info/',
         role: 'Lead Mentor and Innovator',
         date: 'Jan 2022 – Jul 2025',
         bullets: ['Mentored hundreds of K–12 students from early ideation through invention development, resulting in patent filings.']
       },
       {
         company: 'GrasshoppHER',
+        url: 'https://www.austinchamber.com/directory/grasshoppher',
         role: 'Head of Outreach',
         date: 'Aug 2021 – Jun 2025',
         bullets: ['Built outreach campaigns, created pitch decks and founder resources, strengthened partnerships, and led engagement initiatives supporting organizational growth.']
@@ -10418,9 +10436,17 @@
           <div class="experience-profile-copy">
             <h1>Reem Khan</h1>
             <p class="experience-profile-subtitle">Product Strategist, Inventor, and Creative Technologist</p>
-            <div class="profile-about-copy"></div>
+            <a class="experience-profile-site" href="#home">reem-khan.com</a>
           </div>
         </header>
+        <section class="profile-about" aria-labelledby="profile-about-title">
+          <h2 id="profile-about-title">About</h2>
+          <div class="profile-about-copy"></div>
+        </section>
+        <section class="profile-patents" aria-labelledby="profile-patents-title">
+          <h2 id="profile-patents-title">Patents</h2>
+          <div class="profile-patent-list"></div>
+        </section>
         <section class="work-experience" aria-labelledby="work-experience-title">
           <h2 id="work-experience-title">Work Experience</h2>
           <div class="resume-entries">
@@ -10429,7 +10455,9 @@
                 <summary>
                   <span class="resume-date">${experience.date}</span>
                   <span>
-                    <span class="resume-company">${experience.company}</span>
+                    <span class="resume-company">${experience.url
+                      ? `<a href="${experience.url}" target="_blank" rel="noopener noreferrer">${experience.company}<span class="profile-outbound" aria-hidden="true">↗</span></a>`
+                      : experience.company}</span>
                     <span class="resume-role">${experience.role} <span class="resume-indicator" aria-hidden="true">›</span></span>
                   </span>
                 </summary>
@@ -10442,11 +10470,35 @@
         <div class="profile-contact-row"></div>
         <div class="organizations-mount"></div>
       `;
+
+      const patentList = workRoute.querySelector('.profile-patent-list');
+      intellectualPropertySection.querySelectorAll('.simple-list > .simple-row').forEach(patent => {
+        const heading = patent.querySelector('h3');
+        const description = patent.querySelector('p');
+        if (!heading || !description) return;
+        const entry = document.createElement('article');
+        const name = document.createElement('h3');
+        const sourceLink = patent.querySelector('.links a[href]');
+        if (sourceLink){
+          const link = sourceLink.cloneNode(false);
+          link.textContent = heading.textContent;
+          link.insertAdjacentHTML('beforeend','<span class="profile-outbound" aria-hidden="true">↗</span>');
+          name.appendChild(link);
+        } else {
+          name.textContent = heading.textContent;
+        }
+        entry.append(name,description.cloneNode(true));
+        patentList.appendChild(entry);
+      });
       const sourceIntro = aboutSticky?.querySelector('.intro');
       const sourceGallery = aboutSticky?.querySelector('.about-gallery');
       const sourceContact = aboutSticky?.querySelector('.about-contact');
       const sourceOrganizations = aboutSticky?.querySelector('.about-organizations');
       const profileCopy = workRoute.querySelector('.profile-about-copy');
+      workRoute.querySelector('.experience-profile-site').addEventListener('click',event => {
+        event.preventDefault();
+        showPane('home');
+      });
       if (sourceIntro){
         const bio = sourceIntro.cloneNode(true);
         bio.querySelector('a[href="#intellectual-property"]')?.addEventListener('click',event => {
