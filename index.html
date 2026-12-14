@@ -8594,10 +8594,42 @@
     .organization-reveal-panel :is(.organization-media-row, .rare-episodes) img {
       border-radius:9px;
     }
+
+    .organization-logo-grid button img.maia-mark {
+      height:68px;
+    }
+
+    body.light-mode .organization-logo-grid button .maia-mark {
+      filter:brightness(0) saturate(100%) invert(32%) sepia(86%) saturate(3143%) hue-rotate(259deg) brightness(96%) contrast(96%);
+    }
+
+    .organizations-section img[src="productsc-logo.jpeg"],
+    .organizations-section img[src="tsa-logo.png"] {
+      filter:url(#organization-logo-remove-black);
+    }
+
+    .organization-logo-grid button img.rare-mark {
+      width:54px;
+      border-radius:8px;
+    }
+
+    .organization-logo-grid button img.bloom-mark {
+      object-fit:cover;
+      border-radius:6px;
+    }
   </style>
   <link rel="stylesheet" href="onset-assets/case-study.css">
 </head>
 <body class="browser-mode">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="organization-logo-remove-black" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  6 6 6 0 -1" result="foreground"/>
+        <feComposite in="SourceGraphic" in2="foreground" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+
   <button class="theme-toggle" type="button" role="slider" aria-label="Accent color. Click to switch to light mode." aria-valuemin="0" aria-valuemax="360" aria-valuenow="42" title="Drag to change color · click to toggle light/dark">
     <span class="theme-wheel-knob" aria-hidden="true"></span>
   </button>
@@ -8673,7 +8705,10 @@
               </article>
 
               <article class="organization-card rare-card">
-                <h4>Rare Podcast</h4>
+                <div class="organization-title-lockup">
+                  <img class="organization-mark rare-mark" src="rare-podcast-logo.png" alt="">
+                  <h4>Rare Podcast</h4>
+                </div>
                 <p class="organization-role">Co-hosting conversations around creativity, innovation, and student stories</p>
                 <p>Co-host and produce interviews that turn creative and entrepreneurial journeys into concise conversations.</p>
                 <div class="rare-episodes" aria-label="Rare Podcast episodes">
@@ -8731,7 +8766,10 @@
                     <img src="bloom-5.png" loading="lazy" alt="Bloom community members at a mentorship event">
                   </div>
                 </div>
-                <h4>Bloom</h4>
+                <div class="organization-title-lockup">
+                  <img class="organization-mark bloom-mark" src="bloom-logo.png" alt="">
+                  <h4>Bloom</h4>
+                </div>
                 <p class="organization-role">Student-led impact and mentorship</p>
                 <p>Helped grow a student community centered on mentorship, leadership, and belonging.</p>
               </article>
