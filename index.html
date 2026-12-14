@@ -8140,27 +8140,25 @@
     .browser-mode #work.active-pane .experience-bullets li{margin-top:4px !important;padding-left:2px !important;}
     .browser-mode #work.active-pane .experience-item:hover .experience-title,
     .browser-mode #work.active-pane .experience-item:focus-within .experience-title{color:var(--text) !important;}
-    /* Consulting folder: independent visual work, never rendered inside Experience. */
-    .browser-mode #consulting.active-pane{
-      width:min(1040px,calc(100vw - 64px)) !important;
-      margin:0 auto !important;
-      padding:92px 0 100px !important;
+    .browser-mode #projects #consulting {
+      margin-top:42px;
+      scroll-margin-top:80px;
     }
-    .browser-mode #consulting .consulting-page-header h2{
-      margin:0 0 34px !important;
-      font-size:clamp(38px,5vw,62px) !important;
-      line-height:1 !important;
-      font-weight:600 !important;
-      letter-spacing:-.05em !important;
+
+    .browser-mode #projects #consulting > h3 {
+      margin:0 0 18px !important;
     }
-    .browser-mode #consulting .section-label{margin:0 0 10px !important;color:var(--muted) !important;font-size:16px !important;}
+
     .browser-mode #consulting .consulting-grid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:42px 24px !important;}
     .browser-mode #consulting .consulting-card{min-width:0 !important;}
     .browser-mode #consulting .consulting-card > a:first-child{display:block !important;aspect-ratio:4/3 !important;overflow:hidden !important;background:transparent !important;}
     .browser-mode #consulting .consulting-card > a:first-child img{width:100% !important;height:100% !important;object-fit:cover !important;display:block !important;}
-    .browser-mode #consulting .consulting-card h3{margin:14px 0 5px !important;font-size:19px !important;font-weight:600 !important;}
+    .browser-mode #consulting .consulting-card h4{margin:14px 0 5px !important;font-size:19px !important;font-weight:600 !important;}
     .browser-mode #consulting .consulting-card p{margin:0 !important;color:var(--muted) !important;font-size:14px !important;line-height:1.5 !important;}
     .browser-mode #consulting .consulting-card-link{display:inline-block !important;margin-top:9px !important;color:var(--text) !important;font-size:13px !important;text-decoration:underline !important;}
+    @media(max-width:900px){
+      .browser-mode #consulting .consulting-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+    }
     @media(max-width:700px){
       .browser-mode:has(#work.active-pane) .side-nav{padding-inline:20px !important;}
       .browser-mode:has(#work.active-pane) #work.active-pane{width:calc(100vw - 40px) !important;padding:38px 0 76px !important;}
@@ -8173,7 +8171,6 @@
       .browser-mode #work.active-pane .experience-date{width:auto !important;flex-basis:auto !important;white-space:normal !important;font-size:13px !important;}
       .browser-mode #work.active-pane .experience-title{font-size:16px !important;}
       .browser-mode #work.active-pane .experience-bullets li{font-size:14px !important;}
-      .browser-mode #consulting.active-pane{width:calc(100vw - 40px) !important;padding:72px 0 80px !important;}
       .browser-mode #consulting .consulting-grid{grid-template-columns:1fr !important;gap:34px !important;}
     }
     /* Give the landing page a centered stage instead of a top-heavy stack. */
@@ -8262,8 +8259,8 @@
     }
     .browser-mode #work.active-pane .organizations-section .organization-card{min-width:0 !important;align-self:start !important;}
     .browser-mode #work.active-pane .organizations-section .organization-card h4{font-size:18px !important;}
-    .browser-mode #consulting .consulting-card h3 a{color:inherit !important;text-decoration:none !important;}
-    .browser-mode #consulting .consulting-card h3 a:hover{text-decoration:underline !important;text-underline-offset:3px !important;}
+    .browser-mode #consulting .consulting-card h4 a{color:inherit !important;text-decoration:none !important;}
+    .browser-mode #consulting .consulting-card h4 a:hover{text-decoration:underline !important;text-underline-offset:3px !important;}
     .browser-mode #work.active-pane .productsc-project-link{display:flex !important;align-items:center !important;gap:8px !important;}
     .browser-mode #work.active-pane .productsc-project-mark{width:20px !important;height:20px !important;object-fit:contain !important;}
     @media(max-width:600px){
@@ -8413,7 +8410,6 @@
       <nav class="section-nav">
         <a class="nav-link" href="#work" data-section="work"><span class="dot" aria-hidden="true"></span><span>experience</span></a>
         <a class="nav-link" href="#projects" data-section="projects"><span class="dot" aria-hidden="true"></span><span>projects</span></a>
-        <a class="nav-link" href="#consulting" data-section="consulting"><span class="dot" aria-hidden="true"></span><span>consulting</span></a>
         <a class="nav-link" href="#intellectual-property" data-section="intellectual-property"><span class="dot" aria-hidden="true"></span><span>patents</span></a>
         <a class="nav-link" href="#honors" data-section="honors"><span class="dot" aria-hidden="true"></span><span>honors</span></a>
       </nav>
@@ -8432,7 +8428,7 @@
         <div class="about-sticky" id="about-note" aria-live="polite">
           <h2 class="sticky-label">about me</h2>
           <p class="intro">
-            I’m a sophomore at <a href="https://iovine-young.usc.edu/" target="_blank" rel="noopener noreferrer">USC’s Iovine and Young Academy</a>, an inventor with <a href="#intellectual-property">three patent projects</a>, and a product-minded builder working across <span class="hover-word">human behavior</span>, <span class="hover-word">spatial experience</span>, and <span class="hover-word">emerging technology</span>.
+            I’m a student at <a href="https://iovine-young.usc.edu/" target="_blank" rel="noopener noreferrer">USC’s Iovine and Young Academy</a>, an inventor with <a href="#intellectual-property">three patent projects</a>, and a product-minded builder working across <span class="hover-word">human behavior</span>, <span class="hover-word">spatial experience</span>, and <span class="hover-word">emerging technology</span>.
           </p>
           <div class="about-gallery" aria-label="Photos from Reem's USC and Iovine and Young Academy experience">
             <figure>
@@ -8440,8 +8436,8 @@
               <figcaption>Aeris at the IYA Venture Showcase</figcaption>
             </figure>
             <figure>
-              <img src="about-reem-usc.jpeg" alt="Reem Khan and USC classmates at convocation">
-              <figcaption>USC Convocation</figcaption>
+              <img src="about-fight-on.jpeg" alt="Reem Khan and friends cheering in the stands at a USC game">
+              <figcaption>Fight On!</figcaption>
             </figure>
             <figure>
               <img src="about-reem-usc-group.jpeg" alt="Reem Khan with Iovine and Young Academy classmates">
@@ -9190,7 +9186,7 @@
 
   <script>
     const requestedHashId = window.location.hash.replace('#','');
-    if (requestedHashId && requestedHashId !== 'onset'){
+    if (requestedHashId && !['onset','consulting'].includes(requestedHashId)){
       history.replaceState(null,'',window.location.pathname + window.location.search);
     }
 
@@ -9779,7 +9775,7 @@
       fileGallery.appendChild(card);
     });
 
-    let navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
     const folderBreadcrumb = document.querySelector('.folder-breadcrumb');
     const breadcrumbHome = document.querySelector('.breadcrumb-home');
     const aboutSticky = document.getElementById('about-note');
@@ -10199,7 +10195,7 @@
       aboutSticky?.remove();
     }
 
-    /* Consulting is its own folder, separate from the résumé-style Experience route. */
+    /* Add consulting work as a group within Projects. */
     const consultingEntries = [
       ['Nike Quest','nike-quest.png','Developed an augmented-reality adventure in the Nike app where local exploration earns points toward early product access.','https://www.nike.com/','https://drive.google.com/file/d/12rAtRs-E0P6JbVWsaem3WfFKfk9bsvuW/view?usp=sharing'],
       ['Crocs SoftShell','crocs-softshell-new.png','Designed a playful portable food-and-lifestyle concept inspired by Crocs’ familiar form language.','https://www.crocs.com/c/footwear','https://www.figma.com/proto/zmVa6EccQdG1kJdjkc2W1h/IF-Crocs-Collab?node-id=1-38&scaling=scale-down&content-scaling=fixed&t=J1JID34zwUkaF47A-1'],
@@ -10208,43 +10204,29 @@
       ['Fleur et Sel','fleurs-et-sel.webp','Developed a visual and product concept connecting the brand story to a clear customer experience.','https://www.fleursetsel.com/','https://www.canva.com/design/DAGyzHywzWc/3AMJ1OtyiRkty6T4WVhwUg/view?utm_content=DAGyzHywzWc&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hbfc6277743'],
       ['Mark','mark-project.webp','Translated Mark’s product language into a concise concept narrative and visual direction.','https://www.thinkwithmark.com/','https://www.figma.com/deck/4LjXcOS6QpEFaoawUkOG5X/IYA-IF-Mark?node-id=1-544&t=GAxx8R2GOIBnvI4R-1']
     ];
-    if (!document.getElementById('consulting')){
-      const consultingSection = document.createElement('section');
-      consultingSection.id = 'consulting';
-      consultingSection.innerHTML = `
-        <div class="consulting-page-header">
-          <h2>consulting</h2>
-        </div>
-        <div class="consulting-grid" aria-label="Consulting projects">
-          ${consultingEntries.map(([title,image,description,companyUrl,deckUrl]) => `
-            <article class="consulting-card">
-              <a href="${companyUrl}" target="_blank" rel="noopener noreferrer"><img src="${image}" loading="lazy" alt="${title} consulting project"></a>
-              <h3><a href="${companyUrl}" target="_blank" rel="noopener noreferrer">${title}</a></h3>
-              <p>${description}</p>
-              <a class="consulting-card-link" href="${deckUrl}" target="_blank" rel="noopener noreferrer">view project ↗</a>
-            </article>
-          `).join('')}
-        </div>
-      `;
-      const projectsPane = document.getElementById('projects');
-      if (projectsPane) page.insertBefore(consultingSection,projectsPane);
-      else page.appendChild(consultingSection);
-      const workLink = document.querySelector('.nav-link[data-section="work"]');
-      const consultingLink = document.querySelector('.nav-link[data-section="consulting"]') || document.createElement('a');
-      if (!consultingLink.parentElement){
-        consultingLink.className = 'nav-link';
-        consultingLink.href = '#consulting';
-        consultingLink.dataset.section = 'consulting';
-        consultingLink.innerHTML = '<span class="dot" aria-hidden="true"></span><span>consulting</span>';
-        workLink?.insertAdjacentElement('afterend',consultingLink);
-      }
-      navLinks = Array.from(document.querySelectorAll('.nav-link'));
-      consultingLink.addEventListener('click',(event) => { event.preventDefault(); showPane('consulting'); });
-    }
+    const consultingSection = document.createElement('section');
+    consultingSection.id = 'consulting';
+    consultingSection.setAttribute('aria-labelledby','consulting-heading');
+    consultingSection.innerHTML = `
+      <h3 class="project-group" id="consulting-heading">consulting</h3>
+      <div class="consulting-grid" aria-label="Consulting projects">
+        ${consultingEntries.map(([title,image,description,companyUrl,deckUrl]) => `
+          <article class="consulting-card">
+            <a href="${companyUrl}" target="_blank" rel="noopener noreferrer"><img src="${image}" loading="lazy" alt="${title} consulting project"></a>
+            <h4><a href="${companyUrl}" target="_blank" rel="noopener noreferrer">${title}</a></h4>
+            <p>${description}</p>
+            <a class="consulting-card-link" href="${deckUrl}" target="_blank" rel="noopener noreferrer">view project ↗</a>
+          </article>
+        `).join('')}
+      </div>
+    `;
+    otherGrid.insertAdjacentElement('afterend',consultingSection);
 
     const initialId = requestedHashId;
     const initialTarget = initialId ? document.getElementById(initialId) : null;
-    if (initialId === 'about'){
+    if (initialId === 'consulting'){
+      showPane('projects',false);
+    } else if (initialId === 'about'){
       showPane('about',false);
     } else if (initialTarget?.classList.contains('browser-project-detail')){
       showPane('projects',false);
@@ -10260,7 +10242,8 @@
     window.addEventListener('load',() => {
       setTimeout(() => {
         const activePane = document.querySelector('.page > section.active-pane');
-        if (activePane?.id === 'onset') window.scrollTo({top:0,behavior:'instant'});
+        if (activePane?.id === 'projects' && initialId === 'consulting') consultingSection.scrollIntoView({behavior:'instant',block:'start'});
+        else if (activePane?.id === 'onset') window.scrollTo({top:0,behavior:'instant'});
         else activePane?.scrollIntoView({behavior:'instant',block:'start'});
       },50);
     });
