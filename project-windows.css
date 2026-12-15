@@ -158,6 +158,25 @@
   overflow-wrap: anywhere;
 }
 
+.project-inline-main:has(.project-preview-text-column) > .project-inline-hero {
+  min-height: 225px;
+  object-position: left top;
+}
+
+.project-preview-text-column {
+  position: relative;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.project-preview-text-column > .project-window-content {
+  position: absolute;
+  inset: 0;
+  align-content: start;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
 .project-window-intro {
   display: grid;
   gap: 9px;

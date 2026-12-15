@@ -10855,7 +10855,14 @@
         const previewRow = projectWindowElement('div','project-inline-main');
         if (hero) previewRow.appendChild(projectWindowImage(hero,'project-inline-hero'));
         if (details.childElementCount) content.appendChild(details);
-        previewRow.appendChild(content);
+        if (hero && projectsSection.contains(tile)){
+          const textColumn = projectWindowElement('div','project-preview-text-column');
+          content.tabIndex = 0;
+          textColumn.appendChild(content);
+          previewRow.appendChild(textColumn);
+        } else {
+          previewRow.appendChild(content);
+        }
         projectPreview.replaceChildren(close,previewRow);
         placeProjectPreview();
         title.focus({preventScroll:true});
