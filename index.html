@@ -8492,10 +8492,11 @@
     }
 
     .browser-mode .page > :is(#projects, #intellectual-property, #honors).active-pane > h2 {
-      font-size:clamp(34px,5vw,54px) !important;
-      font-weight:560 !important;
-      line-height:1 !important;
-      letter-spacing:-.055em !important;
+      margin:0 0 24px !important;
+      font-size:clamp(23px,4vw,28px) !important;
+      font-weight:450 !important;
+      line-height:1.15 !important;
+      letter-spacing:-.025em !important;
       text-transform:none !important;
     }
 
@@ -8682,6 +8683,42 @@
       .browser-mode #work.active-pane .experience-profile-subtitle {font-size:13px !important;}
       .resume-entries {--resume-date-width:104px;--resume-column-gap:12px;}
       .resume-date {font-size:12px;}
+    }
+
+    .browser-mode #work.active-pane > .organizations-section {
+      margin:44px 0 0 !important;
+    }
+
+    .browser-mode #work.active-pane > .organizations-section > h3,
+    .browser-mode #projects.active-pane #consulting > h3,
+    .browser-mode #honors.active-pane .hackathon-subheading {
+      margin-bottom:18px !important;
+      font-size:17px !important;
+      font-weight:450 !important;
+      line-height:1.4 !important;
+    }
+
+    .browser-mode #honors.active-pane .hackathon-subheading {
+      margin-top:44px !important;
+    }
+
+    .browser-mode #work.active-pane > .about-photo-grid {
+      margin-top:28px !important;
+    }
+
+    .browser-mode :is(#intellectual-property,#honors).active-pane .simple-row h3,
+    .browser-mode #honors.active-pane :is(#honor-items,#hackathon-items) h3 {
+      font-size:15px !important;
+      font-weight:450 !important;
+      line-height:1.4 !important;
+    }
+
+    .browser-mode :is(#intellectual-property,#honors).active-pane .simple-row p,
+    .browser-mode #honors.active-pane :is(#honor-items,#hackathon-items) p {
+      margin-top:5px !important;
+      color:var(--muted) !important;
+      font-size:14px !important;
+      line-height:1.5 !important;
     }
   </style>
   <link rel="stylesheet" href="project-windows.css">
@@ -10466,9 +10503,9 @@
             `).join('')}
           </div>
         </section>
+        <div class="organizations-mount"></div>
         <div class="about-photo-grid"></div>
         <div class="profile-contact-row"></div>
-        <div class="organizations-mount"></div>
       `;
 
       const patentList = workRoute.querySelector('.profile-patent-list');
