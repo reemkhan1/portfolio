@@ -372,3 +372,19 @@
 #intellectual-property :is(.project-tile-image, .project-inline-hero) {
   outline-color: rgb(0 0 0 / 15%);
 }
+
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  body.browser-mode {
+    --portfolio-cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2226%22%20height%3D%2226%22%20viewBox%3D%220%200%2026%2026%22%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%228.5%22%20fill%3D%22%237897bc%22%20fill-opacity%3D%220.18%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.77%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%228.5%22%20fill%3D%22none%22%20stroke%3D%22%23243449%22%20stroke-opacity%3D%22.62%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E") 13 13;
+    --portfolio-action-cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2226%22%20height%3D%2226%22%20viewBox%3D%220%200%2026%2026%22%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%2210%22%20fill%3D%22%237897bc%22%20fill-opacity%3D%220.28%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.77%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23243449%22%20stroke-opacity%3D%22.62%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E") 13 13;
+    cursor: var(--portfolio-cursor), auto;
+  }
+
+  body.browser-mode :is(a[href], button:not(:disabled), summary, [role="button"], .theme-toggle) {
+    cursor: var(--portfolio-action-cursor), pointer !important;
+  }
+
+  body.browser-mode :is(input, textarea, [contenteditable="true"]) {
+    cursor: auto;
+  }
+}
