@@ -353,3 +353,18 @@
     gap: 14px !important;
   }
 }
+
+/* A fine inset edge keeps light artwork readable against the card surface. */
+.project-tile-image,
+.project-inline-hero,
+.project-inline-details img,
+.about-photo-grid img,
+.organization-reveal-panel :is(.organization-media-row, .rare-episodes) img,
+#onset .onset-case figure img {
+  outline: 1px solid color-mix(in srgb, var(--text) 17%, transparent);
+  outline-offset: -1px;
+}
+
+#intellectual-property :is(.project-tile-image, .project-inline-hero) {
+  outline-color: rgb(0 0 0 / 15%);
+}
