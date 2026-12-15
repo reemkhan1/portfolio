@@ -10730,7 +10730,7 @@
         heading?.firstChild?.textContent.trim() || heading?.textContent.trim();
       if (!name) return;
       const isPatent = intellectualPropertySection.contains(item);
-      const category = isPatent ? 'Patent' : item.id === 'runway-project' ? 'Fintech · Product strategy' :
+      const category = isPatent ? '' : item.id === 'runway-project' ? 'Fintech · Product strategy' :
         item.id === 'onset-project' ? 'Consumer product · Venture research' :
         projectGroupLabels[item.parentElement.id] || 'Consulting';
       const accent = projectAccents[item.id || name] || '#836c4c';
@@ -10776,7 +10776,8 @@
       const arrow = projectWindowElement('span','project-tile-arrow','+');
       arrow.setAttribute('aria-hidden','true');
       titleRow.append(projectWindowElement('span','project-tile-name',name),arrow);
-      button.append(titleRow,projectWindowElement('span','project-tile-category',category));
+      button.appendChild(titleRow);
+      if (category) button.appendChild(projectWindowElement('span','project-tile-category',category));
       tile.appendChild(button);
       item.replaceWith(tile);
 
@@ -10798,8 +10799,8 @@
         const title = projectWindowElement('h2',null,name);
         title.id = 'project-inline-title';
         title.tabIndex = -1;
-        introBlock.append(projectWindowElement('p','project-window-category',category),title,
-          projectWindowElement('p',null,description));
+        if (category) introBlock.appendChild(projectWindowElement('p','project-window-category',category));
+        introBlock.append(title,projectWindowElement('p',null,description));
         content.appendChild(introBlock);
 
         const role = runway?.querySelector('.work-heading h3')?.textContent.trim() || item.querySelector('.role')?.textContent.trim();
