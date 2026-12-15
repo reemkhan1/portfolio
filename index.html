@@ -10687,7 +10687,7 @@
     const previewResize = new ResizeObserver(() => {
       if (activeProjectTile?.closest('.active-pane')) placeProjectPreview();
     });
-    [projectsSection,intellectualPropertySection].forEach(pane => {
+    [projectsSection,intellectualPropertySection,honorsSection].forEach(pane => {
       previewResize.observe(pane);
       pane.addEventListener('keydown',event => {
         if (event.key !== 'Escape' || !pane.contains(activeProjectTile)) return;
@@ -10722,7 +10722,8 @@
     };
     const projectTiles = document.querySelectorAll(
       '#project-items > .item, #xr-items > .item, #other-items > .item, #consulting .consulting-card, ' +
-      '#intellectual-property .simple-list > .simple-row'
+      '#intellectual-property .simple-list > .simple-row, ' +
+      '#honors :is(#honor-items,#hackathon-items) > :is(.item,.simple-row)'
     );
     projectTiles.forEach(item => {
       const heading = item.querySelector('h3,h4');
@@ -10730,7 +10731,8 @@
         heading?.firstChild?.textContent.trim() || heading?.textContent.trim();
       if (!name) return;
       const isPatent = intellectualPropertySection.contains(item);
-      const category = isPatent ? '' : item.id === 'runway-project' ? 'Fintech · Product strategy' :
+      const isHonor = honorsSection.contains(item);
+      const category = isPatent || isHonor ? '' : item.id === 'runway-project' ? 'Fintech · Product strategy' :
         item.id === 'onset-project' ? 'Consumer product · Venture research' :
         projectGroupLabels[item.parentElement.id] || 'Consulting';
       const accent = projectAccents[item.id || name] || '#836c4c';
@@ -10740,7 +10742,7 @@
       const onsetOverview = onset?.querySelector('#onset-overview + p');
       const intro = onsetOverview || (isPatent ? item.querySelector('p') :
         item.querySelector('.project-card-description, .consulting-card > p, .process .note-section p'));
-      const description = intro?.textContent.trim() || '';
+      const description = (intro || (isHonor && item.querySelector('p')))?.textContent.trim() || '';
       const runway = item.id === 'runway-project' ? experienceGrid.querySelector('#runway') : null;
       const notes = [...(runway || item).querySelectorAll('.note-section')];
       const links = new Map();

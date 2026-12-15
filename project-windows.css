@@ -1,5 +1,6 @@
 .browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid),
-.browser-mode #intellectual-property.active-pane .simple-list {
+.browser-mode #intellectual-property.active-pane .simple-list,
+.browser-mode #honors.active-pane :is(#honor-items, #hackathon-items) {
   --project-columns: 3;
   display: grid !important;
   grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr)) !important;
@@ -10,6 +11,17 @@
 
 .project-preview-tile {
   min-width: 0;
+}
+
+#honors.active-pane :is(#honor-items, #hackathon-items) > .project-preview-tile,
+#honors.active-pane :is(#honor-items, #hackathon-items) > .project-inline-preview {
+  padding: 0 !important;
+  border: 0 !important;
+  margin-inline: 0 !important;
+}
+
+.project-inline-main:not(:has(.project-inline-hero)) {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .project-preview-tile button {
@@ -266,7 +278,7 @@
 
 @media (max-width: 900px) {
   .browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid),
-  .browser-mode #intellectual-property.active-pane .simple-list {
+  .browser-mode #intellectual-property.active-pane .simple-list,  .browser-mode #honors.active-pane :is(#honor-items, #hackathon-items) {
     --project-columns: 2;
   }
 }
@@ -293,7 +305,7 @@
 
 @media (max-width: 520px) {
   .browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid),
-  .browser-mode #intellectual-property.active-pane .simple-list {
+  .browser-mode #intellectual-property.active-pane .simple-list,  .browser-mode #honors.active-pane :is(#honor-items, #hackathon-items) {
     --project-columns: 1;
     gap: 23px !important;
   }
