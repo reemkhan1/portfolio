@@ -1,4 +1,5 @@
-.browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid) {
+.browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid),
+.browser-mode #intellectual-property.active-pane .simple-list {
   --project-columns: 3;
   display: grid !important;
   grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr)) !important;
@@ -43,6 +44,20 @@
 #echo .project-tile-image img {
   padding: 9%;
   object-fit: contain;
+}
+
+#intellectual-property .project-tile-image,
+#intellectual-property .project-inline-hero {
+  background: #f6f5f1;
+}
+
+#intellectual-property .project-tile-image img {
+  padding: 8%;
+  object-fit: contain;
+}
+
+#intellectual-property .project-inline-hero {
+  padding: 10px;
 }
 
 .project-tile-heading {
@@ -250,7 +265,8 @@
 }
 
 @media (max-width: 900px) {
-  .browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid) {
+  .browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid),
+  .browser-mode #intellectual-property.active-pane .simple-list {
     --project-columns: 2;
   }
 }
@@ -276,7 +292,8 @@
 }
 
 @media (max-width: 520px) {
-  .browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid) {
+  .browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid),
+  .browser-mode #intellectual-property.active-pane .simple-list {
     --project-columns: 1;
     gap: 23px !important;
   }

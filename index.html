@@ -10684,13 +10684,16 @@
       if (restoreFocus) button?.focus();
     }
 
-    new ResizeObserver(() => {
-      if (activeProjectTile && projectsSection.classList.contains('active-pane')) placeProjectPreview();
-    }).observe(projectsSection);
-    projectsSection.addEventListener('keydown',event => {
-      if (event.key !== 'Escape' || !activeProjectTile) return;
-      event.preventDefault();
-      closeProjectPreview(true);
+    const previewResize = new ResizeObserver(() => {
+      if (activeProjectTile?.closest('.active-pane')) placeProjectPreview();
+    });
+    [projectsSection,intellectualPropertySection].forEach(pane => {
+      previewResize.observe(pane);
+      pane.addEventListener('keydown',event => {
+        if (event.key !== 'Escape' || !pane.contains(activeProjectTile)) return;
+        event.preventDefault();
+        closeProjectPreview(true);
+      });
     });
 
     function projectWindowElement(tag,className,text){
@@ -10717,15 +10720,17 @@
     const projectGroupLabels = {
       'project-items':'Health & assistive technology', 'xr-items':'Spatial & XR', 'other-items':'Other'
     };
-    const projectTiles = projectsSection.querySelectorAll(
-      '#project-items > .item, #xr-items > .item, #other-items > .item, #consulting .consulting-card'
+    const projectTiles = document.querySelectorAll(
+      '#project-items > .item, #xr-items > .item, #other-items > .item, #consulting .consulting-card, ' +
+      '#intellectual-property .simple-list > .simple-row'
     );
     projectTiles.forEach(item => {
       const heading = item.querySelector('h3,h4');
       const name = heading?.querySelector('img')?.alt ||
         heading?.firstChild?.textContent.trim() || heading?.textContent.trim();
       if (!name) return;
-      const category = item.id === 'runway-project' ? 'Fintech · Product strategy' :
+      const isPatent = intellectualPropertySection.contains(item);
+      const category = isPatent ? 'Patent' : item.id === 'runway-project' ? 'Fintech · Product strategy' :
         item.id === 'onset-project' ? 'Consumer product · Venture research' :
         projectGroupLabels[item.parentElement.id] || 'Consulting';
       const accent = projectAccents[item.id || name] || '#836c4c';
@@ -10733,7 +10738,8 @@
       if (!images.length && item.classList.contains('consulting-card')) images.push(item.querySelector('img'));
       const onset = item.id === 'onset-project' ? document.getElementById('onset') : null;
       const onsetOverview = onset?.querySelector('#onset-overview + p');
-      const intro = onsetOverview || item.querySelector('.project-card-description, .consulting-card > p, .process .note-section p');
+      const intro = onsetOverview || (isPatent ? item.querySelector('p') :
+        item.querySelector('.project-card-description, .consulting-card > p, .process .note-section p'));
       const description = intro?.textContent.trim() || '';
       const runway = item.id === 'runway-project' ? experienceGrid.querySelector('#runway') : null;
       const notes = [...(runway || item).querySelectorAll('.note-section')];
