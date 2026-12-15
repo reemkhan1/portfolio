@@ -13,11 +13,16 @@
   min-width: 0;
 }
 
+#honors.active-pane #honor-items > .honor-summary,
 #honors.active-pane :is(#honor-items, #hackathon-items) > .project-preview-tile,
 #honors.active-pane :is(#honor-items, #hackathon-items) > .project-inline-preview {
   padding: 0 !important;
   border: 0 !important;
   margin-inline: 0 !important;
+}
+
+.honor-summary .project-window-links {
+  margin-top: 10px;
 }
 
 .project-inline-main:not(:has(.project-inline-hero)) {

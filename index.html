@@ -10749,6 +10749,19 @@
         links.set(link.href,link);
       }
 
+      if (item.parentElement === honorItems){
+        const entry = projectWindowElement('article','honor-summary');
+        if (item.id) entry.id = item.id;
+        entry.append(projectWindowElement('h3',null,name),projectWindowElement('p',null,description));
+        if (links.size){
+          const resources = projectWindowElement('div','project-window-links');
+          resources.append(...links.values());
+          entry.appendChild(resources);
+        }
+        item.replaceWith(entry);
+        return;
+      }
+
       const tile = projectWindowElement('article','project-preview-tile');
       if (item.id) tile.id = item.id;
       tile.style.setProperty('--project-accent',accent);
