@@ -72,11 +72,14 @@
   object-fit: contain;
 }
 
+#projects .project-preview-tile button,
 #intellectual-property .project-preview-tile button {
+  --muted: #626262;
   background: #fff;
   color: #171717;
 }
 
+#projects .project-tile-image,
 #intellectual-property .project-tile-image,
 #intellectual-property .project-inline-hero {
   background: #fff;
@@ -365,6 +368,7 @@
   outline-offset: -1px;
 }
 
+#projects .project-tile-image,
 #intellectual-property :is(.project-tile-image, .project-inline-hero) {
   outline-color: rgb(0 0 0 / 15%);
 }
