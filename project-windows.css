@@ -5,20 +5,26 @@
   display: grid !important;
   grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr)) !important;
   grid-auto-flow: row !important;
-  gap: 30px 20px !important;
-  align-items: start !important;
+  gap: 18px 16px !important;
+  align-items: stretch !important;
 }
 
 .project-preview-tile {
   min-width: 0;
 }
 
-#honors.active-pane #honor-items > .honor-summary,
 #honors.active-pane :is(#honor-items, #hackathon-items) > .project-preview-tile,
 #honors.active-pane :is(#honor-items, #hackathon-items) > .project-inline-preview {
   padding: 0 !important;
   border: 0 !important;
   margin-inline: 0 !important;
+}
+
+.browser-mode #honors.active-pane #honor-items > .honor-summary {
+  padding: 14px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px;
+  background: var(--bg);
 }
 
 .honor-summary .project-window-links {
@@ -31,12 +37,15 @@
 
 .project-preview-tile button {
   display: grid;
+  align-content: start;
   gap: 6px;
   width: 100%;
-  padding: 0;
-  border: 0;
+  height: 100%;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   color: var(--text);
-  background: transparent;
+  background: var(--bg);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -61,6 +70,11 @@
 #echo .project-tile-image img {
   padding: 9%;
   object-fit: contain;
+}
+
+#intellectual-property .project-preview-tile button {
+  background: #fff;
+  color: #171717;
 }
 
 #intellectual-property .project-tile-image,
@@ -102,6 +116,11 @@
 .project-window-category {
   color: var(--muted);
   font-size: 13px;
+}
+
+.project-preview-tile button:hover,
+.project-preview-tile button:focus-visible {
+  border-color: var(--accent-red);
 }
 
 .project-preview-tile button:hover .project-tile-arrow,
@@ -331,6 +350,6 @@
   .browser-mode #projects.active-pane :is(#project-items, #consulting .consulting-grid),
   .browser-mode #intellectual-property.active-pane .simple-list,  .browser-mode #honors.active-pane :is(#honor-items, #hackathon-items) {
     --project-columns: 1;
-    gap: 23px !important;
+    gap: 14px !important;
   }
 }
